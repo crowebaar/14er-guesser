@@ -195,7 +195,9 @@ export function GameMap({ peak, stage, revealed }: Props) {
       const peakId = peak.id;
       fetchWays(wide).then(
         (fc) => {
-          if (shownPeakRef.current === peakId) (map.getSource('ways') as GeoJSONSource).setData(fc);
+          if (shownPeakRef.current !== peakId) return;
+          (map.getSource('ways') as GeoJSONSource).setData(fc);
+          setWaysError(false); // a retry at stage 5 may succeed after the stage-4 prefetch failed
         },
         () => { if (shownPeakRef.current === peakId) setWaysError(true); },
       );
