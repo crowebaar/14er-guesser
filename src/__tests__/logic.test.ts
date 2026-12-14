@@ -9,6 +9,7 @@ import { evaluateGuesses, stageFor } from '../lib/game';
 import { searchPeaks, normalize } from '../lib/search';
 import { emptyStats, recordCompletion, effectiveStreak } from '../lib/storage';
 import { buildShareText } from '../lib/share';
+import { displayName, isSpoilerName, spoilerPhrases } from '../lib/spoilers';
 
 describe('data', () => {
   it('has all 58 Colorado 14ers with 53 ranked', () => {
@@ -39,13 +40,20 @@ describe('stages', () => {
   it('stage 2 is the only 3D stage', () => {
     expect(Object.entries(STAGES).filter(([, c]) => c.terrain3d).map(([k]) => k)).toEqual(['2']);
   });
-  it('every peak has a pre-built trail/road file with only label-free geometry', () => {
+  it('every peak has a pre-built trail/road file; lines carry no names, names live only on label points', () => {
     for (const p of PEAKS) {
       const file = new URL(`../../public/trails/${p.id}.json`, import.meta.url);
       expect(fs.existsSync(file), p.id).toBe(true);
       const fc = JSON.parse(fs.readFileSync(file, 'utf8'));
       expect(fc.type).toBe('FeatureCollection');
-      for (const f of fc.features) expect(Object.keys(f.properties)).toEqual(['kind']);
+      for (const f of fc.features) {
+        if (f.properties.kind === 'label') {
+          expect(f.geometry.type).toBe('Point');
+          expect(typeof f.properties.name).toBe('string');
+        } else {
+          expect(Object.keys(f.properties)).toEqual(['kind']);
+        }
+      }
     }
   });
 });
@@ -184,5 +192,34 @@ describe('share', () => {
     expect(text).toContain('2026-12-14');
     expect(text).not.toMatch(/Capitol|Elbert|Snowmass|mi\b/);
     expect(text.split('\n')).toHaveLength(4);
+  });
+});
+
+describe('trail-name spoilers', () => {
+  const longs = getPeak('longs-peak');
+  it('hides names that contain the peak name, whole words only', () => {
+    expect(isSpoilerName('Longs Peak Ranger Station - Jims Grove Trail', longs)).toBe(true);
+    expect(isSpoilerName('North Longs Peak - Upper', longs)).toBe(true);
+    expect(isSpoilerName("Long's Peak Trail", longs)).toBe(true);
+    expect(isSpoilerName('Longmont Dam Road', longs)).toBe(false);
+    expect(isSpoilerName('Long Meadows Trail', longs)).toBe(false);
+  });
+  it('uses aliases and multi-word names', () => {
+    expect(isSpoilerName('Mount Evans Road', getPeak('mount-blue-sky'))).toBe(true);
+    expect(isSpoilerName('Holy Cross Wilderness Trail', getPeak('mount-of-the-holy-cross'))).toBe(true);
+    expect(isSpoilerName('Cross Creek Trail', getPeak('mount-of-the-holy-cross'))).toBe(false);
+    expect(isSpoilerName('Mt. Elbert Trail', getPeak('mount-elbert'))).toBe(true);
+  });
+  it('never produces an empty phrase (which would match everything)', () => {
+    for (const p of PEAKS) for (const ph of spoilerPhrases(p)) expect(ph.length).toBeGreaterThan(1);
+  });
+});
+
+describe('displayName', () => {
+  it('title-cases ALL-CAPS USGS names but keeps abbreviations and mixed case', () => {
+    expect(displayName('MT. ELBERT')).toBe('Mt. Elbert');
+    expect(displayName('HARVARD  COLUMBIA SCRAMBLE')).toBe('Harvard Columbia Scramble');
+    expect(displayName('MOUNT SHAVANO SWA TRAIL')).toBe('Mount Shavano SWA Trail');
+    expect(displayName('Peak to Peak Scenic Byway')).toBe('Peak to Peak Scenic Byway');
   });
 });

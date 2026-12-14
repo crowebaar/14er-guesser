@@ -8,7 +8,8 @@ import '../map/worker';
 import type { GameStatus, Peak, Stage } from '../types';
 import { boundsAround } from '../lib/geo';
 import { LabelOverlay } from '../map/labels';
-import { fetchTrails } from '../map/trails';
+import { fetchTrails, nameFeatures, type WayCollection } from '../map/trails';
+import { displayName, isSpoilerName, spoilerPhrases } from '../lib/spoilers';
 import {
   BEARING_3D, MAX_ZOOM, PITCH_3D, REVEAL, STAGES, START_ZOOM, TERRAIN_EXAGGERATION, type StageConfig,
 } from '../map/stages';
@@ -118,6 +119,7 @@ export function GameMap({ peak, stage, status }: Props) {
   const shownRevealRef = useRef(false);
   const [ready, setReady] = useState(false);
   const [waysError, setWaysError] = useState(false);
+  const [ways, setWays] = useState<WayCollection | null>(null);
   const revealed = status !== 'playing';
 
   // Create the map once.
@@ -158,6 +160,7 @@ export function GameMap({ peak, stage, status }: Props) {
     // dynamic services can take many seconds, which would delay every stage change.
     map.once('style.load', () => {
       labelsRef.current = new LabelOverlay(map);
+      labelsRef.current.setAvoid([peak.coordinates.lon, peak.coordinates.lat]);
       markerRef.current = new Marker({ element: markerElement(), anchor: 'bottom' })
         .setLngLat([peak.coordinates.lon, peak.coordinates.lat])
         .addTo(map);
@@ -200,7 +203,9 @@ export function GameMap({ peak, stage, status }: Props) {
       shownPeakRef.current = peak.id;
       shownRevealRef.current = false;
       markerRef.current?.setLngLat(center);
+      labelsRef.current?.setAvoid(center);
       (map.getSource('ways') as GeoJSONSource).setData(EMPTY);
+      setWays(null);
       setWaysError(false);
     } else {
       // Same round, constraints only ever loosen: widen zoom first, then bounds.
@@ -237,13 +242,31 @@ export function GameMap({ peak, stage, status }: Props) {
       fetchTrails(peakId).then(
         (fc) => {
           if (shownPeakRef.current !== peakId) return;
-          (map.getSource('ways') as GeoJSONSource).setData(fc);
+          (map.getSource('ways') as GeoJSONSource).setData(fc as GeoJSON.FeatureCollection);
+          setWays(fc);
           setWaysError(false);
         },
         () => { if (shownPeakRef.current === peakId) setWaysError(true); },
       );
     }
   }, [peak, stage, status, revealed, ready]);
+
+  // Trail/road names: while playing, drop any that would name the answer.
+  useEffect(() => {
+    const overlay = labelsRef.current;
+    if (!overlay) return;
+    if (!ways) { overlay.setExtra([]); return; }
+    const phrases = spoilerPhrases(peak);
+    overlay.setExtra(
+      nameFeatures(ways)
+        .filter((f) => revealed || !isSpoilerName(f.properties.name, peak, phrases))
+        .map((f, i) => ({
+          type: 'Feature',
+          geometry: f.geometry,
+          properties: { id: `trail-${i}`, name: displayName(f.properties.name), category: 'trail' },
+        })),
+    );
+  }, [ways, revealed, peak, ready]);
 
   return (
     <div className="map-wrap">

@@ -13,7 +13,8 @@ export interface Peak {
   coordinates: LatLon;
 }
 
-export type LabelCategory = '14er' | '13er' | 'town' | 'pass';
+/** 'trail' labels come from the per-peak trail files, not labels.geojson. */
+export type LabelCategory = '14er' | '13er' | 'town' | 'pass' | 'trail';
 
 export interface LabelProperties {
   id: string;

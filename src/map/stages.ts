@@ -45,7 +45,7 @@ export const STAGES: Record<Stage, StageConfig> = {
     radiusMi: 14, minZoom: 10.5,
     imagery: { visible: true, opacity: 1, saturation: 0 },
     contours: { opacity: 0.45, saturation: 0 },
-    labels: new Set<LabelCategory>(['town', 'pass', '14er', '13er']),
+    labels: new Set<LabelCategory>(['town', 'pass', '14er', '13er', 'trail']),
     overlays: true, terrain3d: false,
   },
 };
@@ -65,5 +65,5 @@ export const STAGE_BLURB: Record<Stage, string> = {
   2: '3D terrain — drag to orbit',
   3: 'Full-color satellite',
   4: 'Wider view + place labels',
-  5: 'Roads, trails + all labels',
+  5: 'Roads, trails + names',
 };

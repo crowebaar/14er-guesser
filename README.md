@@ -25,7 +25,7 @@ npm run build:trails   # re-download stage-5 trails/roads into public/trails/ (o
 | Contours | USGS National Map contours MapServer | |
 | Imagery | Esri World Imagery | Attribution required; check Esri terms before commercial use. `USGS_IMAGERY` (public domain) is provided as a drop-in alternative |
 | 3D terrain (stage 2) | AWS Terrain Tiles (terrarium, 3DEP-derived) | MapLibre terrain, 1.3× exaggeration; stage-1 layers draped on top |
-| Roads/trails | USGS National Map transportation (public domain), pre-built per peak by `scripts/build-trails.mjs` into `public/trails/` | Static files, no runtime API. Names dropped so trail names (e.g. "<Peak> Trail") can't leak the answer |
+| Roads/trails | USGS National Map transportation (public domain), pre-built per peak by `scripts/build-trails.mjs` into `public/trails/` | Static files, no runtime API. Lines are unnamed; names are separate label points, and `src/lib/spoilers.ts` hides any containing the mystery peak's name or an alias (whole words, "Mount"/"Peak" ignored) until the round ends. It cannot catch route nicknames that omit the peak's name (e.g. "Keyhole") |
 | Labels | `src/data/labels.geojson` | Drawn as a DOM overlay (no glyph server needed); the mystery peak id is never rendered as a label |
 
 ## Data provenance

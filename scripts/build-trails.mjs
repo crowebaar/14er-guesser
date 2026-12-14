@@ -4,7 +4,9 @@
  * public/trails/<peakId>.json, from the USGS National Map transportation service
  * (public domain). Run once after editing peaks.json:  npm run build:trails
  *
- * Names are deliberately not kept: "<Peak> Trail" would give the answer away.
+ * Lines are stored unnamed. Names are kept separately as one label point per distinct
+ * name (`{ kind: 'label', name }`); the game hides any that would name the answer
+ * (src/lib/spoilers.ts) until the round ends.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -31,7 +33,7 @@ function bbox({ lat, lon }) {
 async function query(layer, box, offset) {
   const params = new URLSearchParams({
     geometry: box.join(','), geometryType: 'esriGeometryEnvelope', inSR: '4326',
-    spatialRel: 'esriSpatialRelIntersects', outFields: 'objectid', returnGeometry: 'true',
+    spatialRel: 'esriSpatialRelIntersects', outFields: 'name', returnGeometry: 'true',
     outSR: '4326', geometryPrecision: '5', maxAllowableOffset: '0.0001', // ≈8–11 m generalisation (≈1 px at stage zooms)
     resultOffset: String(offset), resultRecordCount: String(PAGE), f: 'geojson',
   });
@@ -47,6 +49,32 @@ async function query(layer, box, offset) {
       await new Promise((r) => setTimeout(r, 2000 * 2 ** attempt));
     }
   }
+}
+
+/** Planar length in degrees (lon scaled by cos lat); only used to rank and threshold. */
+function polylineLength(c) {
+  let len = 0;
+  for (let i = 1; i < c.length; i++) {
+    const k = Math.cos((c[i][1] * Math.PI) / 180);
+    len += Math.hypot((c[i][0] - c[i - 1][0]) * k, c[i][1] - c[i - 1][1]);
+  }
+  return len;
+}
+
+/** Point halfway along the polyline, rounded to 5 dp (~1 m). */
+function midpoint(c) {
+  const half = polylineLength(c) / 2;
+  let acc = 0;
+  for (let i = 1; i < c.length; i++) {
+    const k = Math.cos((c[i][1] * Math.PI) / 180);
+    const seg = Math.hypot((c[i][0] - c[i - 1][0]) * k, c[i][1] - c[i - 1][1]);
+    if (acc + seg >= half && seg > 0) {
+      const t = (half - acc) / seg;
+      return [c[i - 1][0] + t * (c[i][0] - c[i - 1][0]), c[i - 1][1] + t * (c[i][1] - c[i - 1][1])].map((v) => +v.toFixed(5));
+    }
+    acc += seg;
+  }
+  return c[0];
 }
 
 function lines(geom) {
@@ -65,24 +93,43 @@ for (const peak of peaks) {
   if (only.length && !only.includes(peak.id)) continue;
   const box = bbox(peak.coordinates);
   const byKind = { trail: [], track: [], road: [] };
+  /** name → longest single polyline seen for it (used to anchor the label). */
+  const longest = new Map();
   for (const { id, kind } of LAYERS) {
     for (let offset = 0; ; offset += PAGE) {
       const page = await query(id, box, offset);
       for (const f of page.features ?? []) {
-        for (const c of lines(f.geometry)) if (c.length >= 2) byKind[kind].push(c);
+        const name = (f.properties?.name ?? '').trim();
+        for (const c of lines(f.geometry)) {
+          if (c.length < 2) continue;
+          byKind[kind].push(c);
+          if (!name) continue;
+          const len = polylineLength(c);
+          if (!longest.has(name) || len > longest.get(name).len) longest.set(name, { len, coords: c, kind });
+        }
       }
       if (!page.properties?.exceededTransferLimit && (page.features?.length ?? 0) < PAGE) break;
     }
   }
   // One MultiLineString per kind keeps the file small and the client code trivial.
+  const labels = [...longest.entries()]
+    .filter(([, v]) => v.len >= 0.004) // skip stubs shorter than ~300 m: they only add clutter
+    .map(([name, v]) => ({
+      type: 'Feature',
+      properties: { kind: 'label', name, of: v.kind },
+      geometry: { type: 'Point', coordinates: midpoint(v.coords) },
+    }));
   const fc = {
     type: 'FeatureCollection',
-    features: Object.entries(byKind)
-      .filter(([, c]) => c.length)
-      .map(([kind, coordinates]) => ({ type: 'Feature', properties: { kind }, geometry: { type: 'MultiLineString', coordinates } })),
+    features: [
+      ...Object.entries(byKind)
+        .filter(([, c]) => c.length)
+        .map(([kind, coordinates]) => ({ type: 'Feature', properties: { kind }, geometry: { type: 'MultiLineString', coordinates } })),
+      ...labels,
+    ],
   };
   const file = path.join(outDir, `${peak.id}.json`);
   fs.writeFileSync(file, JSON.stringify(fc));
   const kb = (fs.statSync(file).size / 1024).toFixed(0);
-  console.log(`${peak.id.padEnd(26)} trails=${byKind.trail.length} tracks=${byKind.track.length} roads=${byKind.road.length} ${kb} KB`);
+  console.log(`${peak.id.padEnd(26)} trails=${byKind.trail.length} tracks=${byKind.track.length} roads=${byKind.road.length} names=${labels.length} ${kb} KB`);
 }

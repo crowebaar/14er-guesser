@@ -1,7 +1,14 @@
-import type { FeatureCollection, MultiLineString } from 'geojson';
+import type { Feature, FeatureCollection, MultiLineString, Point } from 'geojson';
 
 export type WayKind = 'road' | 'track' | 'trail';
-export type WayCollection = FeatureCollection<MultiLineString, { kind: WayKind }>;
+export type WayFeature = Feature<MultiLineString, { kind: WayKind }>;
+/** One point per distinct trail/road name, at the middle of its longest segment. */
+export type NameFeature = Feature<Point, { kind: 'label'; name: string; of: WayKind }>;
+export type WayCollection = FeatureCollection<MultiLineString | Point, WayFeature['properties'] | NameFeature['properties']>;
+
+export function nameFeatures(fc: WayCollection): NameFeature[] {
+  return fc.features.filter((f): f is NameFeature => f.properties.kind === 'label');
+}
 
 const cache = new Map<string, Promise<WayCollection>>();
 

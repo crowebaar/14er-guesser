@@ -6,14 +6,15 @@ import labelsRaw from '../data/labels.geojson?raw';
 export const LABELS = JSON.parse(labelsRaw) as FeatureCollection<Point, LabelProperties>;
 
 /** Lower = placed first when labels collide. */
-const PRIORITY: Record<LabelCategory, number> = { town: 1, '14er': 2, pass: 3, '13er': 4 };
-const ICON: Record<LabelCategory, string> = { town: '●', '14er': '▲', '13er': '▴', pass: '⌒' };
+const PRIORITY: Record<LabelCategory, number> = { town: 1, '14er': 2, pass: 3, '13er': 4, trail: 5 };
+const ICON: Record<LabelCategory, string> = { town: '●', '14er': '▲', '13er': '▴', pass: '⌒', trail: '┄' };
 
 interface Item {
   f: Feature<Point, LabelProperties>;
   el: HTMLDivElement;
   w: number;
   h: number;
+  extraItem: boolean;
 }
 
 /**
@@ -25,6 +26,9 @@ interface Item {
 export class LabelOverlay {
   private root: HTMLDivElement;
   private items: Item[];
+  private extra: Item[] = [];
+  /** Summit marker position: labels keep clear of the tag above it. */
+  private avoid: [number, number] | null = null;
   private categories: ReadonlySet<LabelCategory> = new Set();
   private maskId: string | null = null;
   private frame = 0;
@@ -33,19 +37,56 @@ export class LabelOverlay {
     this.root = document.createElement('div');
     this.root.className = 'label-overlay';
     map.getContainer().appendChild(this.root);
-    this.items = LABELS.features.map((f) => {
-      const el = document.createElement('div');
-      el.className = `map-label map-label--${f.properties.category}`;
-      el.innerHTML = `<span class="map-label__icon" aria-hidden="true">${ICON[f.properties.category]}</span><span class="map-label__text"></span>`;
-      (el.lastElementChild as HTMLSpanElement).textContent = f.properties.name;
-      el.style.display = 'none';
-      this.root.appendChild(el);
-      // Width estimate avoids layout thrash; refined after first measure.
-      return { f, el, w: f.properties.name.length * 6.6 + 18, h: 18 };
-    });
-    this.items.sort((a, b) => PRIORITY[a.f.properties.category] - PRIORITY[b.f.properties.category]);
+    this.items = LABELS.features.map((f) => this.makeItem(f));
+    this.sort();
     map.on('move', this.schedule);
     map.on('resize', this.schedule);
+  }
+
+  /** Replace the per-round labels (trail/road names), e.g. when a new peak's file loads. */
+  setExtra(features: Feature<Point, LabelProperties>[]) {
+    for (const it of this.extra) it.el.remove();
+    this.extra = features.map((f) => this.makeItem(f));
+    this.items = [...this.items.filter((it) => !it.extraItem), ...this.extra];
+    this.sort();
+    this.schedule();
+  }
+
+  private makeItem(f: Feature<Point, LabelProperties>, extraItem = f.properties.category === 'trail'): Item {
+    const el = document.createElement('div');
+    el.className = `map-label map-label--${f.properties.category}`;
+    el.innerHTML = `<span class="map-label__icon" aria-hidden="true">${ICON[f.properties.category]}</span><span class="map-label__text"></span>`;
+    (el.lastElementChild as HTMLSpanElement).textContent = f.properties.name;
+    el.style.display = 'none';
+    this.root.appendChild(el);
+    // Width estimate avoids layout thrash; refined after first measure.
+    return { f, el, w: f.properties.name.length * 6.6 + 18, h: 18, extraItem };
+  }
+
+  private sort() {
+    this.items.sort((a, b) => PRIORITY[a.f.properties.category] - PRIORITY[b.f.properties.category]);
+  }
+
+  /** Keep labels off the summit marker's tag (anchored at its bottom on this point). */
+  setAvoid(lngLat: [number, number] | null) {
+    this.avoid = lngLat;
+    this.schedule();
+  }
+
+  /** Screen boxes labels must not cover: map controls and the summit marker. */
+  private obstacles(W: number): [number, number, number, number][] {
+    const boxes: [number, number, number, number][] = [];
+    const c = this.map.getContainer();
+    for (const ctrl of c.querySelectorAll<HTMLElement>('.maplibregl-ctrl-top-left .maplibregl-ctrl, .maplibregl-ctrl-top-right .maplibregl-ctrl, .maplibregl-ctrl-bottom-right .maplibregl-ctrl')) {
+      const r = ctrl.getBoundingClientRect(), o = c.getBoundingClientRect();
+      boxes.push([r.left - o.left - 2, r.top - o.top - 2, r.right - o.left + 2, r.bottom - o.top + 2]);
+    }
+    if (this.avoid) {
+      const { x, y } = this.map.project(this.avoid);
+      // Tag ≈ 150×56 px above the point (pin + name); generous on purpose.
+      boxes.push([x - 80, y - 60, x + 80, y + 4]);
+    }
+    return boxes.filter((b) => b[2] > 0 && b[0] < W);
   }
 
   set(categories: ReadonlySet<LabelCategory>, maskId: string | null) {
@@ -68,7 +109,7 @@ export class LabelOverlay {
   private render = () => {
     this.frame = 0;
     const { clientWidth: W, clientHeight: H } = this.map.getContainer();
-    const placed: [number, number, number, number][] = [];
+    const placed: [number, number, number, number][] = this.obstacles(W);
     for (const it of this.items) {
       const { id, category } = it.f.properties;
       let show = this.categories.has(category) && id !== this.maskId;

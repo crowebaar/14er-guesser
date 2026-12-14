@@ -174,6 +174,8 @@ button, input { font: inherit; color: inherit; }
 .map-label--13er .map-label__icon { color: #f0b4ae; }
 .map-label--pass { font-style: italic; color: #d7f1ff; }
 .map-label--pass .map-label__icon { color: #8fd3ff; }
+.map-label--trail { font-size: 10.5px; font-weight: 500; font-style: italic; color: #ffe1dc; }
+.map-label--trail .map-label__icon { color: #ff7b72; font-style: normal; }
 
 .summit-marker { display: flex; flex-direction: column; align-items: center; pointer-events: none; z-index: 2; }
 .summit-marker__name {
