@@ -5,11 +5,13 @@ import {
 } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import '../map/worker';
-import type { Peak, Stage } from '../types';
+import type { GameStatus, Peak, Stage } from '../types';
 import { boundsAround } from '../lib/geo';
 import { LabelOverlay } from '../map/labels';
-import { fetchWays } from '../map/overpass';
-import { MAX_ZOOM, REVEAL, STAGES, START_ZOOM, type StageConfig } from '../map/stages';
+import { fetchTrails } from '../map/trails';
+import {
+  BEARING_3D, MAX_ZOOM, PITCH_3D, REVEAL, STAGES, START_ZOOM, TERRAIN_EXAGGERATION, type StageConfig,
+} from '../map/stages';
 import {
   ATTRIBUTION, ESRI_IMAGERY, TERRARIUM_DEM, USGS_CONTOURS, USGS_HILLSHADE,
 } from '../map/sources';
@@ -17,7 +19,7 @@ import {
 interface Props {
   peak: Peak;
   stage: Stage;
-  revealed: boolean;
+  status: GameStatus;
 }
 
 const EMPTY: GeoJSON.FeatureCollection = { type: 'FeatureCollection', features: [] };
@@ -32,9 +34,11 @@ function buildStyle(): StyleSpecification {
     sources: {
       'usgs-hillshade': { type: 'raster', tiles: [USGS_HILLSHADE], tileSize: 256, maxzoom: 16, attribution: ATTRIBUTION.usgs },
       'dem': { type: 'raster-dem', tiles: [TERRARIUM_DEM], tileSize: 256, maxzoom: 15, encoding: 'terrarium', attribution: ATTRIBUTION.terrarium },
+      // Separate source for 3D terrain: MapLibre warns when one DEM source feeds both.
+      'terrain': { type: 'raster-dem', tiles: [TERRARIUM_DEM], tileSize: 256, maxzoom: 15, encoding: 'terrarium', attribution: ATTRIBUTION.terrarium },
       'imagery': { type: 'raster', tiles: [ESRI_IMAGERY], tileSize: 256, maxzoom: 19, attribution: ATTRIBUTION.esri },
       'contours': { type: 'raster', tiles: [USGS_CONTOURS], tileSize: 256, maxzoom: 16, attribution: ATTRIBUTION.usgs },
-      'ways': { type: 'geojson', data: EMPTY, attribution: ATTRIBUTION.osm },
+      'ways': { type: 'geojson', data: EMPTY, attribution: ATTRIBUTION.usgsTransport },
     },
     layers: [
       { id: 'bg', type: 'background', paint: { 'background-color': '#c9c9c9' } },
@@ -78,17 +82,43 @@ function applyConfig(map: MlMap, cfg: StageConfig) {
   map.setPaintProperty('contours', 'raster-opacity', cfg.contours.opacity);
   map.setPaintProperty('contours', 'raster-saturation', cfg.contours.saturation);
   for (const id of WAY_LAYERS) map.setLayoutProperty(id, 'visibility', cfg.overlays ? 'visible' : 'none');
+  map.setTerrain(cfg.terrain3d ? { source: 'terrain', exaggeration: TERRAIN_EXAGGERATION } : null);
 }
 
-export function GameMap({ peak, stage, revealed }: Props) {
+/** Orbiting is only offered in the 3D stage; every other stage stays north-up and flat. */
+function setOrbit(map: MlMap, on: boolean) {
+  if (on) {
+    map.dragRotate.enable();
+    map.touchZoomRotate.enableRotation();
+    map.touchPitch.enable();
+    map.keyboard.enableRotation();
+  } else {
+    map.dragRotate.disable();
+    map.touchZoomRotate.disableRotation();
+    map.touchPitch.disable();
+    map.keyboard.disableRotation();
+  }
+}
+
+/** Summit pin: "Mystery peak" while playing, the real name once the round ends. */
+function markerElement(): HTMLDivElement {
+  const el = document.createElement('div');
+  el.className = 'summit-marker summit-marker--mystery';
+  el.innerHTML = '<span class="summit-marker__name"></span><span class="summit-marker__pin" aria-hidden="true"></span>';
+  return el;
+}
+
+export function GameMap({ peak, stage, status }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MlMap | null>(null);
   const labelsRef = useRef<LabelOverlay | null>(null);
-  const revealMarkerRef = useRef<Marker | null>(null);
+  const markerRef = useRef<Marker | null>(null);
   const shownPeakRef = useRef<string | null>(null);
   const shownStageRef = useRef<Stage>(1);
+  const shownRevealRef = useRef(false);
   const [ready, setReady] = useState(false);
   const [waysError, setWaysError] = useState(false);
+  const revealed = status !== 'playing';
 
   // Create the map once.
   useEffect(() => {
@@ -102,18 +132,17 @@ export function GameMap({ peak, stage, revealed }: Props) {
       maxZoom: MAX_ZOOM,
       maxBounds: [[b[0], b[1]], [b[2], b[3]]],
       pitch: 0,
-      maxPitch: 0,
+      maxPitch: 70, // only reachable in the 3D stage: gestures that tilt are disabled elsewhere
       bearing: 0,
       dragRotate: false,
-      pitchWithRotate: false,
+      pitchWithRotate: true,
       touchPitch: false,
       // Always-visible, non-collapsing credit line (Esri requires its attribution on the map).
       attributionControl: { compact: false },
       renderWorldCopies: false,
     });
-    map.touchZoomRotate.disableRotation();
-    map.keyboard.disableRotation();
-    map.addControl(new NavigationControl({ showCompass: false }), 'top-right');
+    setOrbit(map, false);
+    map.addControl(new NavigationControl({ showCompass: true, visualizePitch: true }), 'top-right');
     map.addControl(new ScaleControl({ unit: 'imperial', maxWidth: 110 }), 'top-left');
 
     let usgsFailures = 0;
@@ -129,16 +158,20 @@ export function GameMap({ peak, stage, revealed }: Props) {
     // dynamic services can take many seconds, which would delay every stage change.
     map.once('style.load', () => {
       labelsRef.current = new LabelOverlay(map);
+      markerRef.current = new Marker({ element: markerElement(), anchor: 'bottom' })
+        .setLngLat([peak.coordinates.lon, peak.coordinates.lat])
+        .addTo(map);
       setReady(true);
     });
     mapRef.current = map;
     if (import.meta.env.DEV) (window as unknown as { __map: MlMap }).__map = map;
     return () => {
       labelsRef.current?.destroy();
-      revealMarkerRef.current?.remove();
+      markerRef.current?.remove();
       map.remove();
       mapRef.current = null;
       labelsRef.current = null;
+      markerRef.current = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -151,58 +184,66 @@ export function GameMap({ peak, stage, revealed }: Props) {
     const center: [number, number] = [peak.coordinates.lon, peak.coordinates.lat];
     const b = boundsAround(peak.coordinates, cfg.radiusMi);
     const bounds: [[number, number], [number, number]] = [[b[0], b[1]], [b[2], b[3]]];
+    const camera3d = { pitch: cfg.terrain3d ? PITCH_3D : 0, bearing: cfg.terrain3d ? BEARING_3D : 0 };
 
     applyConfig(map, cfg);
+    setOrbit(map, cfg.terrain3d);
 
-    if (shownPeakRef.current !== peak.id) {
+    const newRound = shownPeakRef.current !== peak.id;
+    if (newRound) {
       // New round: release constraints before moving the camera, then tighten.
       map.setMaxBounds(null);
       map.setMinZoom(0);
-      map.jumpTo({ center, zoom: stage >= 4 || revealed ? WIDE_ZOOM : START_ZOOM, bearing: 0, pitch: 0 });
+      map.jumpTo({ center, zoom: stage >= 4 || revealed ? WIDE_ZOOM : START_ZOOM, ...camera3d });
       map.setMinZoom(cfg.minZoom);
       map.setMaxBounds(bounds);
       shownPeakRef.current = peak.id;
+      shownRevealRef.current = false;
+      markerRef.current?.setLngLat(center);
       (map.getSource('ways') as GeoJSONSource).setData(EMPTY);
       setWaysError(false);
     } else {
       // Same round, constraints only ever loosen: widen zoom first, then bounds.
       map.setMinZoom(cfg.minZoom);
       map.setMaxBounds(bounds);
-      // Entering the wide stage: pull back so the newly unlocked labels are on screen.
-      if (!revealed && stage >= 4 && shownStageRef.current < 4) {
-        map.easeTo({ center, zoom: Math.min(map.getZoom(), WIDE_ZOOM), duration: 1200 });
+      if (!revealed && stage !== shownStageRef.current) {
+        // Entering the wide stage pulls back so the newly unlocked labels are on screen;
+        // entering/leaving the 3D stage tilts or flattens the camera.
+        const zoom = stage >= 4 && shownStageRef.current < 4 ? Math.min(map.getZoom(), WIDE_ZOOM) : map.getZoom();
+        map.easeTo({ center, zoom, ...camera3d, duration: 1400 });
       }
     }
     shownStageRef.current = stage;
 
-    // The mystery summit never gets a regular label; on reveal the marker below names it.
+    // The mystery summit never gets a regular label: the summit marker stands in for it.
     labelsRef.current?.set(cfg.labels, peak.id);
 
-    revealMarkerRef.current?.remove();
-    revealMarkerRef.current = null;
-    if (revealed) {
-      const el = document.createElement('div');
-      el.className = 'reveal-marker';
-      el.innerHTML = '<span class="reveal-marker__pin" aria-hidden="true"></span><span class="reveal-marker__name"></span>';
-      (el.lastElementChild as HTMLSpanElement).textContent = peak.name;
-      revealMarkerRef.current = new Marker({ element: el, anchor: 'bottom' }).setLngLat(center).addTo(map);
-      map.flyTo({ center, zoom: Math.min(map.getZoom(), 11.5) - 0.75, duration: 1600, essential: true });
+    const el = markerRef.current?.getElement();
+    if (el) {
+      el.classList.toggle('summit-marker--mystery', !revealed);
+      el.classList.toggle('summit-marker--won', status === 'won');
+      el.classList.toggle('summit-marker--lost', status === 'lost');
+      el.querySelector('.summit-marker__name')!.textContent = revealed ? peak.name : 'Mystery peak';
+      el.setAttribute('aria-label', revealed ? `Summit of ${peak.name}` : 'Mystery summit');
+    }
+    if (revealed && !shownRevealRef.current) {
+      shownRevealRef.current = true;
+      map.flyTo({ center, zoom: Math.min(map.getZoom(), 11.5) - 0.75, pitch: 0, bearing: 0, duration: 1600, essential: true });
     }
 
     // Prefetch roads/trails one stage early so stage 5 paints immediately.
     if (stage >= 4 || revealed) {
-      const wide = boundsAround(peak.coordinates, STAGES[5].radiusMi);
       const peakId = peak.id;
-      fetchWays(wide).then(
+      fetchTrails(peakId).then(
         (fc) => {
           if (shownPeakRef.current !== peakId) return;
           (map.getSource('ways') as GeoJSONSource).setData(fc);
-          setWaysError(false); // a retry at stage 5 may succeed after the stage-4 prefetch failed
+          setWaysError(false);
         },
         () => { if (shownPeakRef.current === peakId) setWaysError(true); },
       );
     }
-  }, [peak, stage, revealed, ready]);
+  }, [peak, stage, status, revealed, ready]);
 
   return (
     <div className="map-wrap">

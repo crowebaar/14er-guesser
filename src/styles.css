@@ -175,17 +175,25 @@ button, input { font: inherit; color: inherit; }
 .map-label--pass { font-style: italic; color: #d7f1ff; }
 .map-label--pass .map-label__icon { color: #8fd3ff; }
 
-.reveal-marker { display: flex; flex-direction: column; align-items: center; pointer-events: none; z-index: 2; }
-.reveal-marker__name {
-  order: -1; margin-bottom: 4px; padding: 3px 9px; border-radius: 999px; background: var(--ok); color: #062016;
-  font-weight: 800; font-size: 13px; white-space: nowrap; box-shadow: 0 2px 8px rgb(0 0 0 / .4);
+.summit-marker { display: flex; flex-direction: column; align-items: center; pointer-events: none; z-index: 2; }
+.summit-marker__name {
+  margin-bottom: 4px; padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+  font-weight: 800; font-size: 13px; box-shadow: 0 2px 8px rgb(0 0 0 / .4);
+  transition: background .3s, color .3s, transform .3s;
 }
-.reveal-marker__pin {
-  width: 18px; height: 18px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); margin-bottom: 6px;
-  background: var(--ok); border: 2px solid #fff; box-shadow: 0 0 0 0 rgb(95 211 141 / .7); animation: pulse 1.8s infinite;
+.summit-marker__pin {
+  width: 16px; height: 16px; margin-bottom: 6px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+  border: 2px solid #fff; box-shadow: 0 1px 4px rgb(0 0 0 / .5);
 }
+/* Playing: neutral so it marks the summit without styling a "correct" state. */
+.summit-marker--mystery .summit-marker__name { background: rgb(15 26 35 / .88); color: #fff; border: 1px dashed rgb(255 255 255 / .7); }
+.summit-marker--mystery .summit-marker__pin { background: #6cc4ff; }
+.summit-marker--won .summit-marker__name { background: var(--ok); color: #062016; transform: scale(1.12); }
+.summit-marker--won .summit-marker__pin { background: var(--ok); animation: pulse 1.8s infinite; }
+.summit-marker--lost .summit-marker__name { background: var(--bad); color: #2a0606; }
+.summit-marker--lost .summit-marker__pin { background: var(--bad); }
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgb(95 211 141 / .7); } 70% { box-shadow: 0 0 0 16px rgb(95 211 141 / 0); } 100% { box-shadow: 0 0 0 0 rgb(95 211 141 / 0); } }
-@media (prefers-reduced-motion: reduce) { .reveal-marker__pin { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .summit-marker__pin { animation: none !important; } .summit-marker__name { transition: none; } }
 
 .map-toast {
   position: absolute; left: 50%; top: 10px; transform: translateX(-50%); z-index: 3;

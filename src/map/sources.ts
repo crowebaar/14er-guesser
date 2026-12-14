@@ -28,15 +28,9 @@ export const USGS_IMAGERY =
 
 export const TERRARIUM_DEM = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
 
-/** Public Overpass instances, tried in order. OSM data © OpenStreetMap contributors (ODbL). */
-export const OVERPASS_ENDPOINTS = [
-  'https://overpass-api.de/api/interpreter',
-  'https://overpass.kumi.systems/api/interpreter',
-];
-
 export const ATTRIBUTION = {
   usgs: '<a href="https://www.usgs.gov/3d-elevation-program" target="_blank" rel="noopener">USGS 3DEP</a> / The National Map',
   esri: 'Imagery © Esri, Maxar, Earthstar Geographics, GIS User Community',
   terrarium: 'Terrain Tiles: AWS Open Data / USGS 3DEP',
-  osm: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
+  usgsTransport: 'Trails &amp; roads: USGS National Map',
 };

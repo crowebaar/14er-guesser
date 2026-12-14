@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import fs from 'node:fs';
 import labelsRaw from '../data/labels.geojson?raw';
+import { STAGES } from '../map/stages';
 import { PEAKS, getPeak } from '../lib/peaks';
 import { haversineMi, initialBearingDeg, toCompass, boundsAround } from '../lib/geo';
 import { addDays, dailyPeak, dayIndex, seededShuffle, EPOCH } from '../lib/daily';
@@ -30,6 +32,21 @@ describe('data', () => {
     }
     const cats = new Set(fc.features.map((f: any) => f.properties.category));
     expect([...cats].sort()).toEqual(['13er', '14er', 'pass', 'town']);
+  });
+});
+
+describe('stages', () => {
+  it('stage 2 is the only 3D stage', () => {
+    expect(Object.entries(STAGES).filter(([, c]) => c.terrain3d).map(([k]) => k)).toEqual(['2']);
+  });
+  it('every peak has a pre-built trail/road file with only label-free geometry', () => {
+    for (const p of PEAKS) {
+      const file = new URL(`../../public/trails/${p.id}.json`, import.meta.url);
+      expect(fs.existsSync(file), p.id).toBe(true);
+      const fc = JSON.parse(fs.readFileSync(file, 'utf8'));
+      expect(fc.type).toBe('FeatureCollection');
+      for (const f of fc.features) expect(Object.keys(f.properties)).toEqual(['kind']);
+    }
   });
 });
 

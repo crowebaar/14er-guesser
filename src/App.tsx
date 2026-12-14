@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useGame } from './hooks/useGame';
 import { GameMap } from './components/GameMap';
 import { GuessInput } from './components/GuessInput';
@@ -7,6 +7,7 @@ import { SummaryCard } from './components/SummaryCard';
 import { HowToPlay } from './components/HowToPlay';
 import { MAX_GUESSES } from './lib/game';
 import { STAGE_BLURB } from './map/stages';
+import { celebrate } from './lib/celebrate';
 
 const SEEN_HELP = '14er-guesser:seen-help';
 
@@ -23,6 +24,15 @@ function firstVisit(): boolean {
 export default function App() {
   const game = useGame();
   const [help, setHelp] = useState(firstVisit);
+
+  // Confetti only on the live transition to a win, not when a finished day is reloaded.
+  // (Keyed by round, so switching to an already-won daily doesn't count as a fresh win.)
+  const roundKey = `${game.mode}:${game.date}:${game.mystery.id}`;
+  const prev = useRef({ roundKey, status: game.status });
+  useEffect(() => {
+    if (prev.current.roundKey === roundKey && prev.current.status === 'playing' && game.status === 'won') celebrate();
+    prev.current = { roundKey, status: game.status };
+  }, [roundKey, game.status]);
 
   return (
     <div className="app">
@@ -45,7 +55,7 @@ export default function App() {
       </header>
 
       <main className="layout">
-        <GameMap peak={game.mystery} stage={game.stage} revealed={game.revealed} />
+        <GameMap peak={game.mystery} stage={game.stage} status={game.status} />
 
         <aside className="panel">
           <div className="panel__status">
