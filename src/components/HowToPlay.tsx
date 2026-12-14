@@ -12,12 +12,13 @@ export function HowToPlay({ open, onClose }: { open: boolean; onClose: () => voi
     <dialog ref={ref} className="dialog" onClose={onClose} onClick={(e) => e.target === ref.current && onClose()}>
       <h2>How to play</h2>
       <p>Identify today’s Colorado 14er from the terrain around its summit, marked on the map as <strong>Mystery peak</strong>. You get <strong>5 guesses</strong>.</p>
+      <p>Each wrong guess adds a clue to the map; earlier clues stay.</p>
       <ol>
         <li><strong>Stage 1:</strong> bare hillshade and contours, tight view.</li>
-        <li><strong>Stage 2:</strong> 3D terrain — drag (or two-finger drag) to orbit and tilt.</li>
-        <li><strong>Stage 3:</strong> full-color satellite imagery.</li>
-        <li><strong>Stage 4:</strong> wider view with towns, passes and other 14ers labelled.</li>
-        <li><strong>Stage 5:</strong> roads, trails and their names, plus neighboring 13ers. Names that would give the peak away stay hidden until the round ends.</li>
+        <li><strong>Stage 2:</strong> adds 3D terrain — drag (or two-finger drag) to orbit and tilt. It stays on for the rest of the round.</li>
+        <li><strong>Stage 3:</strong> adds full-color satellite imagery.</li>
+        <li><strong>Stage 4:</strong> adds a wider view with towns, passes and other 14ers labelled.</li>
+        <li><strong>Stage 5:</strong> adds roads, trails and their names, plus neighboring 13ers. Names that would give the peak away stay hidden until the round ends.</li>
       </ol>
       <p>Each miss shows the straight-line distance and the compass direction <em>from your guess toward the answer</em>, plus 🔥 warmer / ❄️ colder versus your previous guess.</p>
       <p>A new peak drops at local midnight; all 58 rotate before any repeats.</p>

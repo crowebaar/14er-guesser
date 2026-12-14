@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import fs from 'node:fs';
 import labelsRaw from '../data/labels.geojson?raw';
-import { STAGES } from '../map/stages';
+import { REVEAL, STAGES } from '../map/stages';
 import { PEAKS, getPeak } from '../lib/peaks';
 import { haversineMi, initialBearingDeg, toCompass, boundsAround } from '../lib/geo';
 import { addDays, dailyPeak, dayIndex, seededShuffle, EPOCH } from '../lib/daily';
@@ -37,8 +37,21 @@ describe('data', () => {
 });
 
 describe('stages', () => {
-  it('stage 2 is the only 3D stage', () => {
-    expect(Object.entries(STAGES).filter(([, c]) => c.terrain3d).map(([k]) => k)).toEqual(['2']);
+  it('3D unlocks at stage 2 and stays on through stage 5 and the reveal', () => {
+    expect(Object.entries(STAGES).filter(([, c]) => c.terrain3d).map(([k]) => k)).toEqual(['2', '3', '4', '5']);
+    expect(REVEAL.terrain3d).toBe(true);
+  });
+  it('stages are cumulative: nothing unlocked earlier is removed later', () => {
+    const order = [1, 2, 3, 4, 5] as const;
+    for (let i = 1; i < order.length; i++) {
+      const a = STAGES[order[i - 1]], b = STAGES[order[i]];
+      expect(b.radiusMi).toBeGreaterThanOrEqual(a.radiusMi);
+      expect(b.minZoom).toBeLessThanOrEqual(a.minZoom);
+      if (a.terrain3d) expect(b.terrain3d).toBe(true);
+      if (a.overlays) expect(b.overlays).toBe(true);
+      if (a.imagery.visible) expect(b.imagery.visible).toBe(true);
+      for (const c of a.labels) expect(b.labels.has(c)).toBe(true);
+    }
   });
   it('every peak has a pre-built trail/road file; lines carry no names, names live only on label points', () => {
     for (const p of PEAKS) {

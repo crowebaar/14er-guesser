@@ -212,10 +212,12 @@ export function GameMap({ peak, stage, status }: Props) {
       map.setMinZoom(cfg.minZoom);
       map.setMaxBounds(bounds);
       if (!revealed && stage !== shownStageRef.current) {
-        // Entering the wide stage pulls back so the newly unlocked labels are on screen;
-        // entering/leaving the 3D stage tilts or flattens the camera.
+        // Entering the wide stage pulls back so the newly unlocked labels are on screen.
+        // The camera tilts once, when 3D first unlocks; after that the player's own
+        // tilt/rotation is kept, because each stage only adds to the previous one.
         const zoom = stage >= 4 && shownStageRef.current < 4 ? Math.min(map.getZoom(), WIDE_ZOOM) : map.getZoom();
-        map.easeTo({ center, zoom, ...camera3d, duration: 1400 });
+        const first3d = cfg.terrain3d && !STAGES[shownStageRef.current].terrain3d;
+        map.easeTo({ center, zoom, ...(first3d ? camera3d : {}), duration: 1400 });
       }
     }
     shownStageRef.current = stage;
@@ -233,7 +235,9 @@ export function GameMap({ peak, stage, status }: Props) {
     }
     if (revealed && !shownRevealRef.current) {
       shownRevealRef.current = true;
-      map.flyTo({ center, zoom: Math.min(map.getZoom(), 11.5) - 0.75, pitch: 0, bearing: 0, duration: 1600, essential: true });
+      // Keep the player's view (3D stays on); only a still-flat map (won on guess 1) gets a gentle tilt.
+      const tilt = map.getPitch() < 5 ? { pitch: 45, bearing: BEARING_3D } : {};
+      map.flyTo({ center, zoom: Math.min(map.getZoom(), 11.5) - 0.75, ...tilt, duration: 1600, essential: true });
     }
 
     // Prefetch roads/trails one stage early so stage 5 paints immediately.

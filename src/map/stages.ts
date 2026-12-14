@@ -8,7 +8,10 @@ export interface StageConfig {
   contours: { opacity: number; saturation: number };
   labels: ReadonlySet<LabelCategory>;
   overlays: boolean;
-  /** Drape the 2D layers over 3D terrain and tilt the camera (player may orbit). */
+  /**
+   * Drape the 2D layers over 3D terrain (player may orbit/tilt). Unlocked at stage 2 and
+   * kept from then on: every stage adds to the previous one, nothing is taken away.
+   */
   terrain3d: boolean;
 }
 
@@ -19,7 +22,7 @@ export const STAGES: Record<Stage, StageConfig> = {
     radiusMi: 4, minZoom: 12.5,
     imagery: { visible: false, opacity: 0, saturation: 0 },
     contours: { opacity: 0.9, saturation: -1 }, // strictly monochrome
-    labels: NONE, overlays: false, terrain3d: false,
+    labels: NONE, overlays: false, terrain3d: false, // the only flat stage
   },
   2: {
     // 3D terrain: the stage-1 hillshade + contours draped over the AWS/3DEP DEM, camera tilted.
@@ -32,21 +35,21 @@ export const STAGES: Record<Stage, StageConfig> = {
     radiusMi: 4, minZoom: 12.5,
     imagery: { visible: true, opacity: 1, saturation: 0 },
     contours: { opacity: 0.35, saturation: 0 },
-    labels: NONE, overlays: false, terrain3d: false,
+    labels: NONE, overlays: false, terrain3d: true,
   },
   4: {
     radiusMi: 14, minZoom: 10.5,
     imagery: { visible: true, opacity: 1, saturation: 0 },
     contours: { opacity: 0.35, saturation: 0 },
     labels: new Set<LabelCategory>(['town', 'pass', '14er']),
-    overlays: false, terrain3d: false,
+    overlays: false, terrain3d: true,
   },
   5: {
     radiusMi: 14, minZoom: 10.5,
     imagery: { visible: true, opacity: 1, saturation: 0 },
     contours: { opacity: 0.45, saturation: 0 },
     labels: new Set<LabelCategory>(['town', 'pass', '14er', '13er', 'trail']),
-    overlays: true, terrain3d: false,
+    overlays: true, terrain3d: true,
   },
 };
 
@@ -62,8 +65,8 @@ export const START_ZOOM = 13;
 
 export const STAGE_BLURB: Record<Stage, string> = {
   1: 'Hillshade + contours',
-  2: '3D terrain — drag to orbit',
-  3: 'Full-color satellite',
-  4: 'Wider view + place labels',
-  5: 'Roads, trails + names',
+  2: '+ 3D terrain (drag to orbit)',
+  3: '+ full-color satellite',
+  4: '+ wider view & place labels',
+  5: '+ roads, trails & names',
 };
