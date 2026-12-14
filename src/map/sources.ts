@@ -16,7 +16,9 @@ export const USGS_HILLSHADE =
 
 export const USGS_CONTOURS =
   'https://carto.nationalmap.gov/arcgis/rest/services/contours/MapServer/export' +
-  '?bbox={bbox-epsg-3857}&bboxSR=3857&imageSR=3857&size=256,256&format=png32&transparent=true&dpi=96&f=image';
+  '?bbox={bbox-epsg-3857}&bboxSR=3857&imageSR=3857&size=256,256&format=png32&transparent=true&dpi=96&f=image' +
+  // Index contours only (no elevation labels): the full 40 ft set renders as a solid sheet on 14er faces.
+  '&layers=show:2,11,16,25,33';
 
 export const ESRI_IMAGERY =
   'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';

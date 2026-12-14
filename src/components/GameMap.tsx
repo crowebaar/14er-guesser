@@ -44,7 +44,7 @@ function buildStyle(): StyleSpecification {
       },
       { id: 'usgs-hillshade', type: 'raster', source: 'usgs-hillshade', paint: { 'raster-saturation': -1, 'raster-fade-duration': 150 } },
       { id: 'imagery', type: 'raster', source: 'imagery', layout: { visibility: 'none' }, paint: { 'raster-fade-duration': 250 } },
-      { id: 'contours', type: 'raster', source: 'contours', paint: { 'raster-fade-duration': 150 } },
+      { id: 'contours', type: 'raster', source: 'contours', paint: { 'raster-fade-duration': 150, 'raster-saturation': -1, 'raster-opacity': 0.9 } },
       {
         id: 'ways-casing', type: 'line', source: 'ways', filter: ['==', ['get', 'kind'], 'road'],
         layout: { 'line-cap': 'round', 'line-join': 'round', visibility: 'none' },
@@ -107,13 +107,14 @@ export function GameMap({ peak, stage, revealed }: Props) {
       dragRotate: false,
       pitchWithRotate: false,
       touchPitch: false,
-      attributionControl: { compact: true },
+      // Always-visible, non-collapsing credit line (Esri requires its attribution on the map).
+      attributionControl: { compact: false },
       renderWorldCopies: false,
     });
     map.touchZoomRotate.disableRotation();
     map.keyboard.disableRotation();
     map.addControl(new NavigationControl({ showCompass: false }), 'top-right');
-    map.addControl(new ScaleControl({ unit: 'imperial', maxWidth: 110 }), 'bottom-left');
+    map.addControl(new ScaleControl({ unit: 'imperial', maxWidth: 110 }), 'top-left');
 
     let usgsFailures = 0;
     map.on('error', (e) => {
@@ -124,9 +125,9 @@ export function GameMap({ peak, stage, revealed }: Props) {
       }
     });
 
-    map.on('load', () => {
-      // Compact attribution starts expanded; on phones that hides a fifth of the map.
-      map.getContainer().querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show');
+    // 'style.load', not 'load': 'load' waits for the first full set of tiles, and the USGS
+    // dynamic services can take many seconds, which would delay every stage change.
+    map.once('style.load', () => {
       labelsRef.current = new LabelOverlay(map);
       setReady(true);
     });

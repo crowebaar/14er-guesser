@@ -30,8 +30,14 @@ export function fetchWays(bbox: [number, number, number, number]): Promise<WayCo
     let lastErr: unknown;
     for (const url of OVERPASS_ENDPOINTS) {
       try {
-        const res = await fetch(url, { method: 'POST', body: new URLSearchParams({ data: query }) });
+        const res = await fetch(url, {
+          method: 'POST',
+          body: new URLSearchParams({ data: query }),
+          signal: AbortSignal.timeout(20_000),
+        });
         if (!res.ok) throw new Error(`Overpass ${res.status}`);
+        // Some mirrors report server faults as HTTP 200 + an HTML page; treat that as a failure.
+        if (!res.headers.get('content-type')?.includes('json')) throw new Error('Overpass returned non-JSON');
         const json = (await res.json()) as { elements: OverpassWay[] };
         return toGeoJSON(json.elements);
       } catch (err) {
