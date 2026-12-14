@@ -1,0 +1,769 @@
+[
+  {
+    "id": "mount-elbert",
+    "name": "Mount Elbert",
+    "aliases": [
+      "Elbert"
+    ],
+    "ranked": true,
+    "range": "Sawatch",
+    "coordinates": {
+      "lat": 39.1178,
+      "lon": -106.4452
+    }
+  },
+  {
+    "id": "mount-massive",
+    "name": "Mount Massive",
+    "aliases": [
+      "Massive"
+    ],
+    "ranked": true,
+    "range": "Sawatch",
+    "coordinates": {
+      "lat": 39.1873,
+      "lon": -106.4756
+    }
+  },
+  {
+    "id": "mount-harvard",
+    "name": "Mount Harvard",
+    "aliases": [
+      "Harvard"
+    ],
+    "ranked": true,
+    "range": "Sawatch",
+    "coordinates": {
+      "lat": 38.9244,
+      "lon": -106.3207
+    }
+  },
+  {
+    "id": "blanca-peak",
+    "name": "Blanca Peak",
+    "aliases": [
+      "Blanca"
+    ],
+    "ranked": true,
+    "range": "Sangre de Cristo",
+    "coordinates": {
+      "lat": 37.5775,
+      "lon": -105.4855
+    }
+  },
+  {
+    "id": "la-plata-peak",
+    "name": "La Plata Peak",
+    "aliases": [
+      "La Plata"
+    ],
+    "ranked": true,
+    "range": "Sawatch",
+    "coordinates": {
+      "lat": 39.0294,
+      "lon": -106.4729
+    }
+  },
+  {
+    "id": "uncompahgre-peak",
+    "name": "Uncompahgre Peak",
+    "aliases": [
+      "Uncompahgre",
+      "Uncompaghre"
+    ],
+    "ranked": true,
+    "range": "San Juan",
+    "coordinates": {
+      "lat": 38.0717,
+      "lon": -107.4627
+    }
+  },
+  {
+    "id": "crestone-peak",
+    "name": "Crestone Peak",
+    "aliases": [
+      "Crestone"
+    ],
+    "ranked": true,
+    "range": "Sangre de Cristo",
+    "coordinates": {
+      "lat": 37.9668,
+      "lon": -105.5854
+    }
+  },
+  {
+    "id": "mount-lincoln",
+    "name": "Mount Lincoln",
+    "aliases": [
+      "Lincoln"
+    ],
+    "ranked": true,
+    "range": "Mosquito",
+    "coordinates": {
+      "lat": 39.3514,
+      "lon": -106.1115
+    }
+  },
+  {
+    "id": "castle-peak",
+    "name": "Castle Peak",
+    "aliases": [
+      "Castle"
+    ],
+    "ranked": true,
+    "range": "Elk",
+    "coordinates": {
+      "lat": 39.0097,
+      "lon": -106.8612
+    }
+  },
+  {
+    "id": "grays-peak",
+    "name": "Grays Peak",
+    "aliases": [
+      "Grays",
+      "Gray's Peak"
+    ],
+    "ranked": true,
+    "range": "Front",
+    "coordinates": {
+      "lat": 39.6337,
+      "lon": -105.8174
+    }
+  },
+  {
+    "id": "mount-antero",
+    "name": "Mount Antero",
+    "aliases": [
+      "Antero"
+    ],
+    "ranked": true,
+    "range": "Sawatch",
+    "coordinates": {
+      "lat": 38.6741,
+      "lon": -106.2462
+    }
+  },
+  {
+    "id": "torreys-peak",
+    "name": "Torreys Peak",
+    "aliases": [
+      "Torreys",
+      "Torrey's Peak"
+    ],
+    "ranked": true,
+    "range": "Front",
+    "coordinates": {
+      "lat": 39.6426,
+      "lon": -105.8211
+    }
+  },
+  {
+    "id": "quandary-peak",
+    "name": "Quandary Peak",
+    "aliases": [
+      "Quandary"
+    ],
+    "ranked": true,
+    "range": "Tenmile",
+    "coordinates": {
+      "lat": 39.3972,
+      "lon": -106.1064
+    }
+  },
+  {
+    "id": "mount-blue-sky",
+    "name": "Mount Blue Sky",
+    "aliases": [
+      "Mount Evans",
+      "Evans",
+      "Blue Sky"
+    ],
+    "ranked": true,
+    "range": "Front",
+    "coordinates": {
+      "lat": 39.5883,
+      "lon": -105.6434
+    }
+  },
+  {
+    "id": "longs-peak",
+    "name": "Longs Peak",
+    "aliases": [
+      "Longs",
+      "Long's Peak"
+    ],
+    "ranked": true,
+    "range": "Front",
+    "coordinates": {
+      "lat": 40.2548,
+      "lon": -105.6163
+    }
+  },
+  {
+    "id": "mount-wilson",
+    "name": "Mount Wilson",
+    "aliases": [
+      "Wilson"
+    ],
+    "ranked": true,
+    "range": "San Juan",
+    "coordinates": {
+      "lat": 37.8392,
+      "lon": -107.9916
+    }
+  },
+  {
+    "id": "mount-cameron",
+    "name": "Mount Cameron",
+    "aliases": [
+      "Cameron"
+    ],
+    "ranked": false,
+    "range": "Mosquito",
+    "coordinates": {
+      "lat": 39.3464,
+      "lon": -106.1186
+    }
+  },
+  {
+    "id": "mount-shavano",
+    "name": "Mount Shavano",
+    "aliases": [
+      "Shavano"
+    ],
+    "ranked": true,
+    "range": "Sawatch",
+    "coordinates": {
+      "lat": 38.6191,
+      "lon": -106.2393
+    }
+  },
+  {
+    "id": "mount-princeton",
+    "name": "Mount Princeton",
+    "aliases": [
+      "Princeton"
+    ],
+    "ranked": true,
+    "range": "Sawatch",
+    "coordinates": {
+      "lat": 38.749,
+      "lon": -106.2425
+    }
+  },
+  {
+    "id": "mount-belford",
+    "name": "Mount Belford",
+    "aliases": [
+      "Belford"
+    ],
+    "ranked": true,
+    "range": "Sawatch",
+    "coordinates": {
+      "lat": 38.9606,
+      "lon": -106.3605
+    }
+  },
+  {
+    "id": "crestone-needle",
+    "name": "Crestone Needle",
+    "aliases": [
+      "Needle"
+    ],
+    "ranked": true,
+    "range": "Sangre de Cristo",
+    "coordinates": {
+      "lat": 37.9647,
+      "lon": -105.5765
+    }
+  },
+  {
+    "id": "mount-yale",
+    "name": "Mount Yale",
+    "aliases": [
+      "Yale"
+    ],
+    "ranked": true,
+    "range": "Sawatch",
+    "coordinates": {
+      "lat": 38.844,
+      "lon": -106.3138
+    }
+  },
+  {
+    "id": "mount-bross",
+    "name": "Mount Bross",
+    "aliases": [
+      "Bross"
+    ],
+    "ranked": true,
+    "range": "Mosquito",
+    "coordinates": {
+      "lat": 39.3354,
+      "lon": -106.1076
+    }
+  },
+  {
+    "id": "kit-carson-peak",
+    "name": "Kit Carson Peak",
+    "aliases": [
+      "Kit Carson",
+      "Kit Carson Mountain"
+    ],
+    "ranked": true,
+    "range": "Sangre de Cristo",
+    "coordinates": {
+      "lat": 37.9797,
+      "lon": -105.6026
+    }
+  },
+  {
+    "id": "maroon-peak",
+    "name": "Maroon Peak",
+    "aliases": [
+      "Maroon",
+      "South Maroon Peak",
+      "Maroon Bells"
+    ],
+    "ranked": true,
+    "range": "Elk",
+    "coordinates": {
+      "lat": 39.0707,
+      "lon": -106.9888
+    }
+  },
+  {
+    "id": "tabeguache-peak",
+    "name": "Tabeguache Peak",
+    "aliases": [
+      "Tabeguache",
+      "Tab"
+    ],
+    "ranked": true,
+    "range": "Sawatch",
+    "coordinates": {
+      "lat": 38.6256,
+      "lon": -106.2506
+    }
+  },
+  {
+    "id": "mount-oxford",
+    "name": "Mount Oxford",
+    "aliases": [
+      "Oxford"
+    ],
+    "ranked": true,
+    "range": "Sawatch",
+    "coordinates": {
+      "lat": 38.9648,
+      "lon": -106.3387
+    }
+  },
+  {
+    "id": "mount-sneffels",
+    "name": "Mount Sneffels",
+    "aliases": [
+      "Sneffels"
+    ],
+    "ranked": true,
+    "range": "San Juan",
+    "coordinates": {
+      "lat": 38.0039,
+      "lon": -107.7923
+    }
+  },
+  {
+    "id": "mount-democrat",
+    "name": "Mount Democrat",
+    "aliases": [
+      "Democrat"
+    ],
+    "ranked": true,
+    "range": "Mosquito",
+    "coordinates": {
+      "lat": 39.3396,
+      "lon": -106.1399
+    }
+  },
+  {
+    "id": "capitol-peak",
+    "name": "Capitol Peak",
+    "aliases": [
+      "Capitol"
+    ],
+    "ranked": true,
+    "range": "Elk",
+    "coordinates": {
+      "lat": 39.1502,
+      "lon": -107.0828
+    }
+  },
+  {
+    "id": "pikes-peak",
+    "name": "Pikes Peak",
+    "aliases": [
+      "Pikes",
+      "Pike's Peak",
+      "America's Mountain"
+    ],
+    "ranked": true,
+    "range": "Front",
+    "coordinates": {
+      "lat": 38.8406,
+      "lon": -105.0444
+    }
+  },
+  {
+    "id": "snowmass-mountain",
+    "name": "Snowmass Mountain",
+    "aliases": [
+      "Snowmass"
+    ],
+    "ranked": true,
+    "range": "Elk",
+    "coordinates": {
+      "lat": 39.1186,
+      "lon": -107.0663
+    }
+  },
+  {
+    "id": "windom-peak",
+    "name": "Windom Peak",
+    "aliases": [
+      "Windom"
+    ],
+    "ranked": true,
+    "range": "San Juan",
+    "coordinates": {
+      "lat": 37.6212,
+      "lon": -107.5919
+    }
+  },
+  {
+    "id": "mount-eolus",
+    "name": "Mount Eolus",
+    "aliases": [
+      "Eolus"
+    ],
+    "ranked": true,
+    "range": "San Juan",
+    "coordinates": {
+      "lat": 37.6218,
+      "lon": -107.6226
+    }
+  },
+  {
+    "id": "challenger-point",
+    "name": "Challenger Point",
+    "aliases": [
+      "Challenger"
+    ],
+    "ranked": true,
+    "range": "Sangre de Cristo",
+    "coordinates": {
+      "lat": 37.9804,
+      "lon": -105.6065
+    }
+  },
+  {
+    "id": "mount-columbia",
+    "name": "Mount Columbia",
+    "aliases": [
+      "Columbia"
+    ],
+    "ranked": true,
+    "range": "Sawatch",
+    "coordinates": {
+      "lat": 38.9037,
+      "lon": -106.2975
+    }
+  },
+  {
+    "id": "missouri-mountain",
+    "name": "Missouri Mountain",
+    "aliases": [
+      "Missouri"
+    ],
+    "ranked": true,
+    "range": "Sawatch",
+    "coordinates": {
+      "lat": 38.9475,
+      "lon": -106.3785
+    }
+  },
+  {
+    "id": "humboldt-peak",
+    "name": "Humboldt Peak",
+    "aliases": [
+      "Humboldt"
+    ],
+    "ranked": true,
+    "range": "Sangre de Cristo",
+    "coordinates": {
+      "lat": 37.9761,
+      "lon": -105.5553
+    }
+  },
+  {
+    "id": "mount-bierstadt",
+    "name": "Mount Bierstadt",
+    "aliases": [
+      "Bierstadt"
+    ],
+    "ranked": true,
+    "range": "Front",
+    "coordinates": {
+      "lat": 39.5826,
+      "lon": -105.6687
+    }
+  },
+  {
+    "id": "conundrum-peak",
+    "name": "Conundrum Peak",
+    "aliases": [
+      "Conundrum"
+    ],
+    "ranked": false,
+    "range": "Elk",
+    "coordinates": {
+      "lat": 39.0157,
+      "lon": -106.8628
+    }
+  },
+  {
+    "id": "sunlight-peak",
+    "name": "Sunlight Peak",
+    "aliases": [
+      "Sunlight"
+    ],
+    "ranked": true,
+    "range": "San Juan",
+    "coordinates": {
+      "lat": 37.6274,
+      "lon": -107.5957
+    }
+  },
+  {
+    "id": "handies-peak",
+    "name": "Handies Peak",
+    "aliases": [
+      "Handies"
+    ],
+    "ranked": true,
+    "range": "San Juan",
+    "coordinates": {
+      "lat": 37.913,
+      "lon": -107.5044
+    }
+  },
+  {
+    "id": "culebra-peak",
+    "name": "Culebra Peak",
+    "aliases": [
+      "Culebra"
+    ],
+    "ranked": true,
+    "range": "Culebra",
+    "coordinates": {
+      "lat": 37.1223,
+      "lon": -105.1857
+    }
+  },
+  {
+    "id": "ellingwood-point",
+    "name": "Ellingwood Point",
+    "aliases": [
+      "Ellingwood"
+    ],
+    "ranked": true,
+    "range": "Sangre de Cristo",
+    "coordinates": {
+      "lat": 37.5825,
+      "lon": -105.4925
+    }
+  },
+  {
+    "id": "mount-lindsey",
+    "name": "Mount Lindsey",
+    "aliases": [
+      "Lindsey"
+    ],
+    "ranked": true,
+    "range": "Sangre de Cristo",
+    "coordinates": {
+      "lat": 37.5838,
+      "lon": -105.4448
+    }
+  },
+  {
+    "id": "north-eolus",
+    "name": "North Eolus",
+    "aliases": [
+      "N Eolus"
+    ],
+    "ranked": false,
+    "range": "San Juan",
+    "coordinates": {
+      "lat": 37.6252,
+      "lon": -107.6212
+    }
+  },
+  {
+    "id": "little-bear-peak",
+    "name": "Little Bear Peak",
+    "aliases": [
+      "Little Bear"
+    ],
+    "ranked": true,
+    "range": "Sangre de Cristo",
+    "coordinates": {
+      "lat": 37.5666,
+      "lon": -105.4972
+    }
+  },
+  {
+    "id": "mount-sherman",
+    "name": "Mount Sherman",
+    "aliases": [
+      "Sherman"
+    ],
+    "ranked": true,
+    "range": "Mosquito",
+    "coordinates": {
+      "lat": 39.2229,
+      "lon": -106.1713
+    }
+  },
+  {
+    "id": "redcloud-peak",
+    "name": "Redcloud Peak",
+    "aliases": [
+      "Redcloud",
+      "Red Cloud Peak"
+    ],
+    "ranked": true,
+    "range": "San Juan",
+    "coordinates": {
+      "lat": 37.9408,
+      "lon": -107.4218
+    }
+  },
+  {
+    "id": "pyramid-peak",
+    "name": "Pyramid Peak",
+    "aliases": [
+      "Pyramid"
+    ],
+    "ranked": true,
+    "range": "Elk",
+    "coordinates": {
+      "lat": 39.0716,
+      "lon": -106.9501
+    }
+  },
+  {
+    "id": "wilson-peak",
+    "name": "Wilson Peak",
+    "aliases": [],
+    "ranked": true,
+    "range": "San Juan",
+    "coordinates": {
+      "lat": 37.8603,
+      "lon": -107.9847
+    }
+  },
+  {
+    "id": "wetterhorn-peak",
+    "name": "Wetterhorn Peak",
+    "aliases": [
+      "Wetterhorn"
+    ],
+    "ranked": true,
+    "range": "San Juan",
+    "coordinates": {
+      "lat": 38.0607,
+      "lon": -107.5109
+    }
+  },
+  {
+    "id": "san-luis-peak",
+    "name": "San Luis Peak",
+    "aliases": [
+      "San Luis"
+    ],
+    "ranked": true,
+    "range": "San Juan",
+    "coordinates": {
+      "lat": 37.9868,
+      "lon": -106.9313
+    }
+  },
+  {
+    "id": "north-maroon-peak",
+    "name": "North Maroon Peak",
+    "aliases": [
+      "North Maroon",
+      "N Maroon"
+    ],
+    "ranked": false,
+    "range": "Elk",
+    "coordinates": {
+      "lat": 39.076,
+      "lon": -106.987
+    }
+  },
+  {
+    "id": "mount-of-the-holy-cross",
+    "name": "Mount of the Holy Cross",
+    "aliases": [
+      "Holy Cross",
+      "Mount Holy Cross"
+    ],
+    "ranked": true,
+    "range": "Sawatch",
+    "coordinates": {
+      "lat": 39.4668,
+      "lon": -106.4817
+    }
+  },
+  {
+    "id": "huron-peak",
+    "name": "Huron Peak",
+    "aliases": [
+      "Huron"
+    ],
+    "ranked": true,
+    "range": "Sawatch",
+    "coordinates": {
+      "lat": 38.9455,
+      "lon": -106.4381
+    }
+  },
+  {
+    "id": "sunshine-peak",
+    "name": "Sunshine Peak",
+    "aliases": [
+      "Sunshine"
+    ],
+    "ranked": true,
+    "range": "San Juan",
+    "coordinates": {
+      "lat": 37.9228,
+      "lon": -107.4255
+    }
+  },
+  {
+    "id": "el-diente-peak",
+    "name": "El Diente Peak",
+    "aliases": [
+      "El Diente"
+    ],
+    "ranked": false,
+    "range": "San Juan",
+    "coordinates": {
+      "lat": 37.8393,
+      "lon": -108.0052
+    }
+  }
+]

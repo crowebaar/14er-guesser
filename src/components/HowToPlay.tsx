@@ -1,0 +1,27 @@
+import { useEffect, useRef } from 'react';
+
+export function HowToPlay({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const d = ref.current;
+    if (!d) return;
+    if (open && !d.open) d.showModal();
+    if (!open && d.open) d.close();
+  }, [open]);
+  return (
+    <dialog ref={ref} className="dialog" onClose={onClose} onClick={(e) => e.target === ref.current && onClose()}>
+      <h2>How to play</h2>
+      <p>Identify today’s Colorado 14er from the terrain around its summit. You get <strong>5 guesses</strong>.</p>
+      <ol>
+        <li><strong>Stage 1:</strong> bare hillshade and contours, tight view.</li>
+        <li><strong>Stage 2:</strong> muted satellite imagery.</li>
+        <li><strong>Stage 3:</strong> full-color satellite imagery.</li>
+        <li><strong>Stage 4:</strong> wider view with towns, passes and other 14ers labelled.</li>
+        <li><strong>Stage 5:</strong> roads, trails and neighboring 13ers.</li>
+      </ol>
+      <p>Each miss shows the straight-line distance and the compass direction <em>from your guess toward the answer</em>, plus 🔥 warmer / ❄️ colder versus your previous guess.</p>
+      <p>The map is centered on the mystery summit. A new peak drops at local midnight; all 58 rotate before any repeats.</p>
+      <form method="dialog"><button className="btn btn--primary">Let’s climb</button></form>
+    </dialog>
+  );
+}

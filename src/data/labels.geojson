@@ -1,0 +1,2615 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "mount-elbert",
+    "name": "Mount Elbert",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.4452,
+     39.1178
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "mount-massive",
+    "name": "Mount Massive",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.4756,
+     39.1873
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "mount-harvard",
+    "name": "Mount Harvard",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.3207,
+     38.9244
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "blanca-peak",
+    "name": "Blanca Peak",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.4855,
+     37.5775
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "la-plata-peak",
+    "name": "La Plata Peak",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.4729,
+     39.0294
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "uncompahgre-peak",
+    "name": "Uncompahgre Peak",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -107.4627,
+     38.0717
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "crestone-peak",
+    "name": "Crestone Peak",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.5854,
+     37.9668
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "mount-lincoln",
+    "name": "Mount Lincoln",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.1115,
+     39.3514
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "castle-peak",
+    "name": "Castle Peak",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.8612,
+     39.0097
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "grays-peak",
+    "name": "Grays Peak",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.8174,
+     39.6337
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "mount-antero",
+    "name": "Mount Antero",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.2462,
+     38.6741
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "torreys-peak",
+    "name": "Torreys Peak",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.8211,
+     39.6426
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "quandary-peak",
+    "name": "Quandary Peak",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.1064,
+     39.3972
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "mount-blue-sky",
+    "name": "Mount Blue Sky",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.6434,
+     39.5883
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "longs-peak",
+    "name": "Longs Peak",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.6163,
+     40.2548
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "mount-wilson",
+    "name": "Mount Wilson",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -107.9916,
+     37.8392
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "mount-cameron",
+    "name": "Mount Cameron",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.1186,
+     39.3464
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "mount-shavano",
+    "name": "Mount Shavano",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.2393,
+     38.6191
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "mount-princeton",
+    "name": "Mount Princeton",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.2425,
+     38.749
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "mount-belford",
+    "name": "Mount Belford",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.3605,
+     38.9606
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "crestone-needle",
+    "name": "Crestone Needle",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.5765,
+     37.9647
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "mount-yale",
+    "name": "Mount Yale",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.3138,
+     38.844
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "mount-bross",
+    "name": "Mount Bross",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.1076,
+     39.3354
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "kit-carson-peak",
+    "name": "Kit Carson Peak",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.6026,
+     37.9797
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "maroon-peak",
+    "name": "Maroon Peak",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.9888,
+     39.0707
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "tabeguache-peak",
+    "name": "Tabeguache Peak",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.2506,
+     38.6256
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "mount-oxford",
+    "name": "Mount Oxford",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.3387,
+     38.9648
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "mount-sneffels",
+    "name": "Mount Sneffels",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -107.7923,
+     38.0039
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "mount-democrat",
+    "name": "Mount Democrat",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.1399,
+     39.3396
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "capitol-peak",
+    "name": "Capitol Peak",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -107.0828,
+     39.1502
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "pikes-peak",
+    "name": "Pikes Peak",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.0444,
+     38.8406
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "snowmass-mountain",
+    "name": "Snowmass Mountain",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -107.0663,
+     39.1186
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "windom-peak",
+    "name": "Windom Peak",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -107.5919,
+     37.6212
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "mount-eolus",
+    "name": "Mount Eolus",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -107.6226,
+     37.6218
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "challenger-point",
+    "name": "Challenger Point",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.6065,
+     37.9804
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "mount-columbia",
+    "name": "Mount Columbia",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.2975,
+     38.9037
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "missouri-mountain",
+    "name": "Missouri Mountain",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.3785,
+     38.9475
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "humboldt-peak",
+    "name": "Humboldt Peak",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.5553,
+     37.9761
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "mount-bierstadt",
+    "name": "Mount Bierstadt",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.6687,
+     39.5826
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "conundrum-peak",
+    "name": "Conundrum Peak",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.8628,
+     39.0157
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "sunlight-peak",
+    "name": "Sunlight Peak",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -107.5957,
+     37.6274
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "handies-peak",
+    "name": "Handies Peak",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -107.5044,
+     37.913
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "culebra-peak",
+    "name": "Culebra Peak",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.1857,
+     37.1223
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "ellingwood-point",
+    "name": "Ellingwood Point",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.4925,
+     37.5825
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "mount-lindsey",
+    "name": "Mount Lindsey",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.4448,
+     37.5838
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "north-eolus",
+    "name": "North Eolus",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -107.6212,
+     37.6252
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "little-bear-peak",
+    "name": "Little Bear Peak",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.4972,
+     37.5666
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "mount-sherman",
+    "name": "Mount Sherman",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.1713,
+     39.2229
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "redcloud-peak",
+    "name": "Redcloud Peak",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -107.4218,
+     37.9408
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "pyramid-peak",
+    "name": "Pyramid Peak",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.9501,
+     39.0716
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "wilson-peak",
+    "name": "Wilson Peak",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -107.9847,
+     37.8603
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "wetterhorn-peak",
+    "name": "Wetterhorn Peak",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -107.5109,
+     38.0607
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "san-luis-peak",
+    "name": "San Luis Peak",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.9313,
+     37.9868
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "north-maroon-peak",
+    "name": "North Maroon Peak",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.987,
+     39.076
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "mount-of-the-holy-cross",
+    "name": "Mount of the Holy Cross",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.4817,
+     39.4668
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "huron-peak",
+    "name": "Huron Peak",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.4381,
+     38.9455
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "sunshine-peak",
+    "name": "Sunshine Peak",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -107.4255,
+     37.9228
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "el-diente-peak",
+    "name": "El Diente Peak",
+    "category": "14er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -108.0052,
+     37.8393
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "13er-mount-hope",
+    "name": "Mount Hope",
+    "category": "13er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.4204,
+     39.0211
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "13er-grizzly-peak",
+    "name": "Grizzly Peak",
+    "category": "13er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.5976,
+     39.0425
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "13er-mount-ouray",
+    "name": "Mount Ouray",
+    "category": "13er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.2247,
+     38.4227
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "13er-mount-arkansas",
+    "name": "Mount Arkansas",
+    "category": "13er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.1782,
+     39.3323
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "13er-mount-buckskin",
+    "name": "Mount Buckskin",
+    "category": "13er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.1511,
+     39.3208
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "13er-mount-silverheels",
+    "name": "Mount Silverheels",
+    "category": "13er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.0053,
+     39.3394
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "13er-pacific-peak",
+    "name": "Pacific Peak",
+    "category": "13er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.123,
+     39.4231
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "13er-atlantic-peak",
+    "name": "Atlantic Peak",
+    "category": "13er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.1259,
+     39.4136
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "13er-fletcher-mountain",
+    "name": "Fletcher Mountain",
+    "category": "13er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.1287,
+     39.4031
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "13er-dyer-mountain",
+    "name": "Dyer Mountain",
+    "category": "13er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.1832,
+     39.2398
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "13er-gemini-peak",
+    "name": "Gemini Peak",
+    "category": "13er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.1696,
+     39.2332
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "13er-mount-edwards",
+    "name": "Mount Edwards",
+    "category": "13er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.7939,
+     39.6363
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "13er-grizzly-peak-d",
+    "name": "Grizzly Peak D",
+    "category": "13er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.8487,
+     39.6441
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "13er-rosalie-peak",
+    "name": "Rosalie Peak",
+    "category": "13er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.6324,
+     39.5707
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "13er-mount-meeker",
+    "name": "Mount Meeker",
+    "category": "13er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.605,
+     40.2484
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "13er-pagoda-mountain",
+    "name": "Pagoda Mountain",
+    "category": "13er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.6262,
+     40.2492
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "13er-chiefs-head-peak",
+    "name": "Chiefs Head Peak",
+    "category": "13er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.6415,
+     40.2495
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "13er-mount-lady-washington",
+    "name": "Mount Lady Washington",
+    "category": "13er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.6071,
+     40.2634
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "13er-mount-adams",
+    "name": "Mount Adams",
+    "category": "13er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.6048,
+     38.0074
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "13er-hagerman-peak",
+    "name": "Hagerman Peak",
+    "category": "13er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -107.0601,
+     39.1119
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "13er-thunder-pyramid",
+    "name": "Thunder Pyramid",
+    "category": "13er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.9517,
+     39.0627
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "13er-pigeon-peak",
+    "name": "Pigeon Peak",
+    "category": "13er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -107.6462,
+     37.6326
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "13er-turret-peak",
+    "name": "Turret Peak",
+    "category": "13er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -107.6398,
+     37.6275
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "13er-gladstone-peak",
+    "name": "Gladstone Peak",
+    "category": "13er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -107.984,
+     37.8451
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "13er-wildhorse-peak",
+    "name": "Wildhorse Peak",
+    "category": "13er"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -107.5251,
+     38.039
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "pass-independence-pass",
+    "name": "Independence Pass",
+    "category": "pass"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.5639,
+     39.1083
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "pass-loveland-pass",
+    "name": "Loveland Pass",
+    "category": "pass"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.8792,
+     39.6634
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "pass-hoosier-pass",
+    "name": "Hoosier Pass",
+    "category": "pass"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.0628,
+     39.3614
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "pass-cottonwood-pass",
+    "name": "Cottonwood Pass",
+    "category": "pass"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.4093,
+     38.8277
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "pass-monarch-pass",
+    "name": "Monarch Pass",
+    "category": "pass"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.3253,
+     38.4969
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "pass-guanella-pass",
+    "name": "Guanella Pass",
+    "category": "pass"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.7105,
+     39.5953
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "pass-berthoud-pass",
+    "name": "Berthoud Pass",
+    "category": "pass"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.7772,
+     39.7981
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "pass-kenosha-pass",
+    "name": "Kenosha Pass",
+    "category": "pass"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.7578,
+     39.4133
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "pass-fremont-pass",
+    "name": "Fremont Pass",
+    "category": "pass"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.1878,
+     39.3672
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "pass-tennessee-pass",
+    "name": "Tennessee Pass",
+    "category": "pass"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.3111,
+     39.3622
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "pass-vail-pass",
+    "name": "Vail Pass",
+    "category": "pass"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.2172,
+     39.5311
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "pass-milner-pass",
+    "name": "Milner Pass",
+    "category": "pass"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.8114,
+     40.4203
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "pass-red-mountain-pass",
+    "name": "Red Mountain Pass",
+    "category": "pass"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -107.7128,
+     37.8989
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "pass-coal-bank-pass",
+    "name": "Coal Bank Pass",
+    "category": "pass"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -107.7781,
+     37.6994
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "pass-lizard-head-pass",
+    "name": "Lizard Head Pass",
+    "category": "pass"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -107.9078,
+     37.8117
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "pass-engineer-pass",
+    "name": "Engineer Pass",
+    "category": "pass"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -107.5847,
+     37.9761
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "pass-cinnamon-pass",
+    "name": "Cinnamon Pass",
+    "category": "pass"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -107.5375,
+     37.9339
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "pass-slumgullion-pass",
+    "name": "Slumgullion Pass",
+    "category": "pass"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -107.2097,
+     37.9878
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "pass-spring-creek-pass",
+    "name": "Spring Creek Pass",
+    "category": "pass"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -107.1597,
+     37.9403
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "pass-hagerman-pass",
+    "name": "Hagerman Pass",
+    "category": "pass"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.4806,
+     39.2633
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "pass-mosquito-pass",
+    "name": "Mosquito Pass",
+    "category": "pass"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.1861,
+     39.2811
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "pass-marshall-pass",
+    "name": "Marshall Pass",
+    "category": "pass"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.2475,
+     38.3914
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "pass-taylor-pass",
+    "name": "Taylor Pass",
+    "category": "pass"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.7553,
+     39.0197
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "pass-wolf-creek-pass",
+    "name": "Wolf Creek Pass",
+    "category": "pass"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.8017,
+     37.4831
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "pass-boreas-pass",
+    "name": "Boreas Pass",
+    "category": "pass"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.9675,
+     39.4108
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "pass-georgia-pass",
+    "name": "Georgia Pass",
+    "category": "pass"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.9164,
+     39.4586
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "pass-buckskin-pass",
+    "name": "Buckskin Pass",
+    "category": "pass"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -107.0161,
+     39.0864
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "pass-west-maroon-pass",
+    "name": "West Maroon Pass",
+    "category": "pass"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -107.0008,
+     39.0383
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "pass-rollins-pass",
+    "name": "Rollins Pass",
+    "category": "pass"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.6822,
+     39.9344
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-leadville",
+    "name": "Leadville",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.2925,
+     39.2508
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-buena-vista",
+    "name": "Buena Vista",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.1311,
+     38.8422
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-salida",
+    "name": "Salida",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.9989,
+     38.5347
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-twin-lakes",
+    "name": "Twin Lakes",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.382,
+     39.0828
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-granite",
+    "name": "Granite",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.26,
+     38.9883
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-winfield",
+    "name": "Winfield",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.4419,
+     38.9839
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-st-elmo",
+    "name": "St. Elmo",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.3475,
+     38.7044
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-nathrop",
+    "name": "Nathrop",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.0731,
+     38.7458
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-poncha-springs",
+    "name": "Poncha Springs",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.0767,
+     38.513
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-aspen",
+    "name": "Aspen",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.8175,
+     39.1911
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-snowmass-village",
+    "name": "Snowmass Village",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.9378,
+     39.213
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-ashcroft",
+    "name": "Ashcroft",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.7994,
+     39.0536
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-marble",
+    "name": "Marble",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -107.1895,
+     39.0722
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-redstone",
+    "name": "Redstone",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -107.2342,
+     39.1836
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-basalt",
+    "name": "Basalt",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -107.0328,
+     39.3689
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-carbondale",
+    "name": "Carbondale",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -107.2112,
+     39.4022
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-crested-butte",
+    "name": "Crested Butte",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.9878,
+     38.8697
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-gothic",
+    "name": "Gothic",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.9878,
+     38.9586
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-breckenridge",
+    "name": "Breckenridge",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.0384,
+     39.4817
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-alma",
+    "name": "Alma",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.0628,
+     39.2836
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-fairplay",
+    "name": "Fairplay",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.9978,
+     39.2247
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-frisco",
+    "name": "Frisco",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.0975,
+     39.5744
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-dillon",
+    "name": "Dillon",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.0434,
+     39.6303
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-silverthorne",
+    "name": "Silverthorne",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.0717,
+     39.6296
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-montezuma",
+    "name": "Montezuma",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.8672,
+     39.5808
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-georgetown",
+    "name": "Georgetown",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.6975,
+     39.7061
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-silver-plume",
+    "name": "Silver Plume",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.7253,
+     39.6961
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-idaho-springs",
+    "name": "Idaho Springs",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.5136,
+     39.7425
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-empire",
+    "name": "Empire",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.6833,
+     39.7603
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-estes-park",
+    "name": "Estes Park",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.5217,
+     40.3772
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-allenspark",
+    "name": "Allenspark",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.5272,
+     40.1947
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-colorado-springs",
+    "name": "Colorado Springs",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -104.8214,
+     38.8339
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-manitou-springs",
+    "name": "Manitou Springs",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -104.9172,
+     38.8597
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-woodland-park",
+    "name": "Woodland Park",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.0569,
+     38.9939
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-cripple-creek",
+    "name": "Cripple Creek",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.1783,
+     38.7467
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-divide",
+    "name": "Divide",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.1594,
+     38.9433
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-westcliffe",
+    "name": "Westcliffe",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.4658,
+     38.1347
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-crestone",
+    "name": "Crestone",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.6994,
+     37.9967
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-alamosa",
+    "name": "Alamosa",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.87,
+     37.4694
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-mosca",
+    "name": "Mosca",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.8717,
+     37.6505
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-blanca",
+    "name": "Blanca",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.5156,
+     37.4367
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-fort-garland",
+    "name": "Fort Garland",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.4342,
+     37.4294
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-san-luis",
+    "name": "San Luis",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.4239,
+     37.2008
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-gardner",
+    "name": "Gardner",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.1653,
+     37.7836
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-la-veta",
+    "name": "La Veta",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.0078,
+     37.505
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-lake-city",
+    "name": "Lake City",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -107.3153,
+     38.03
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-ouray",
+    "name": "Ouray",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -107.6714,
+     38.0228
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-ridgway",
+    "name": "Ridgway",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -107.7573,
+     38.1528
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-silverton",
+    "name": "Silverton",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -107.6645,
+     37.8119
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-telluride",
+    "name": "Telluride",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -107.8123,
+     37.9375
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-ophir",
+    "name": "Ophir",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -107.8306,
+     37.8569
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-rico",
+    "name": "Rico",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -108.0306,
+     37.6922
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-creede",
+    "name": "Creede",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.9264,
+     37.8492
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-durango",
+    "name": "Durango",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -107.8801,
+     37.2753
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-minturn",
+    "name": "Minturn",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.4306,
+     39.5864
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-red-cliff",
+    "name": "Red Cliff",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.3675,
+     39.5128
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-vail",
+    "name": "Vail",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.3742,
+     39.6403
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-saguache",
+    "name": "Saguache",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.1422,
+     38.0875
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-gunnison",
+    "name": "Gunnison",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.9253,
+     38.5458
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-pitkin",
+    "name": "Pitkin",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.5189,
+     38.6083
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-tincup",
+    "name": "Tincup",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -106.4789,
+     38.7547
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "town-nederland",
+    "name": "Nederland",
+    "category": "town"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -105.5108,
+     39.9614
+    ]
+   }
+  }
+ ]
+}
