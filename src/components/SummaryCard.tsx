@@ -41,7 +41,6 @@ export function SummaryCard({ mode, date, status, mystery, results, stats, curre
   const [copied, setCopied] = useState<'idle' | 'ok' | 'fail'>('idle');
   const countdown = useCountdown();
   const won = status === 'won';
-  const maxDist = Math.max(1, ...stats.distribution);
   const winPct = stats.played ? Math.round((stats.wins / stats.played) * 100) : 0;
 
   const share = async () => {
@@ -80,20 +79,6 @@ export function SummaryCard({ mode, date, status, mystery, results, stats, curre
             <div><dt>Streak</dt><dd>{currentStreak}</dd></div>
             <div><dt>Max</dt><dd>{stats.maxStreak}</dd></div>
           </dl>
-          <h3 className="stats__title">Guess distribution</h3>
-          <ol className="dist" aria-label="Wins by number of guesses">
-            {stats.distribution.map((n, i) => (
-              <li key={i} className="dist__row">
-                <span className="dist__label">{i + 1}</span>
-                <span className="dist__track">
-                  <span
-                    className={`dist__bar${won && results.length === i + 1 ? ' is-today' : ''}`}
-                    style={{ width: `${Math.max(8, (n / maxDist) * 100)}%` }}
-                  >{n}</span>
-                </span>
-              </li>
-            ))}
-          </ol>
         </div>
       )}
     </section>

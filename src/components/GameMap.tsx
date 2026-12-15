@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  Map as MlMap, Marker, NavigationControl, ScaleControl,
+  LngLatBounds, Map as MlMap, Marker, NavigationControl, ScaleControl,
   type GeoJSONSource, type StyleSpecification,
 } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import '../map/worker';
 import type { GameStatus, Peak, Stage } from '../types';
 import { boundsAround } from '../lib/geo';
-import { LabelOverlay } from '../map/labels';
+import { LabelOverlay, type AvoidBox } from '../map/labels';
 import { fetchTrails, nameFeatures, type WayCollection } from '../map/trails';
 import { displayName, isSpoilerName, spoilerPhrases } from '../lib/spoilers';
 import {
@@ -17,10 +17,18 @@ import {
   ATTRIBUTION, ESRI_IMAGERY, TERRARIUM_DEM, USGS_CONTOURS, USGS_HILLSHADE,
 } from '../map/sources';
 
+/** A wrong guess, drawn on the map with a line to the answer once the round ends. */
+export interface GuessPin {
+  peak: Peak;
+  distanceMi: number;
+}
+
 interface Props {
   peak: Peak;
   stage: Stage;
   status: GameStatus;
+  /** Wrong guesses in order. Only drawn after the round ends, so they never act as a clue. */
+  guesses: readonly GuessPin[];
 }
 
 const EMPTY: GeoJSON.FeatureCollection = { type: 'FeatureCollection', features: [] };
@@ -40,6 +48,7 @@ function buildStyle(): StyleSpecification {
       'imagery': { type: 'raster', tiles: [ESRI_IMAGERY], tileSize: 256, maxzoom: 19, attribution: ATTRIBUTION.esri },
       'contours': { type: 'raster', tiles: [USGS_CONTOURS], tileSize: 256, maxzoom: 16, attribution: ATTRIBUTION.usgs },
       'ways': { type: 'geojson', data: EMPTY, attribution: ATTRIBUTION.usgsTransport },
+      'guesses': { type: 'geojson', data: EMPTY },
     },
     layers: [
       { id: 'bg', type: 'background', paint: { 'background-color': '#c9c9c9' } },
@@ -69,6 +78,15 @@ function buildStyle(): StyleSpecification {
         id: 'ways-trail', type: 'line', source: 'ways', filter: ['==', ['get', 'kind'], 'trail'],
         layout: { 'line-join': 'round', visibility: 'none' },
         paint: { 'line-color': '#ff5a4e', 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 1, 15, 2.5], 'line-dasharray': [2, 1.2] },
+      },
+      // Post-round: each guess joined to the answer.
+      {
+        id: 'guess-line-casing', type: 'line', source: 'guesses', filter: ['==', ['geometry-type'], 'LineString'],
+        layout: { 'line-cap': 'round' }, paint: { 'line-color': '#0f1a23', 'line-width': 5, 'line-opacity': 0.55 },
+      },
+      {
+        id: 'guess-line', type: 'line', source: 'guesses', filter: ['==', ['geometry-type'], 'LineString'],
+        layout: { 'line-cap': 'round' }, paint: { 'line-color': '#ffffff', 'line-width': 2.5, 'line-dasharray': [2, 1.5] },
       },
     ],
   };
@@ -102,6 +120,25 @@ function setOrbit(map: MlMap, on: boolean) {
 }
 
 /** Summit pin: "Mystery peak" while playing, the real name once the round ends. */
+/** Straight segment, densified so it drapes cleanly over 3D terrain. */
+function guessLine(from: Peak, to: Peak): GeoJSON.Feature<GeoJSON.LineString> {
+  const n = 64;
+  const a = from.coordinates, b = to.coordinates;
+  const coordinates = Array.from({ length: n + 1 }, (_, i) => [a.lon + ((b.lon - a.lon) * i) / n, a.lat + ((b.lat - a.lat) * i) / n]);
+  return { type: 'Feature', geometry: { type: 'LineString', coordinates }, properties: { id: from.id } };
+}
+
+function guessPinElement(n: number, g: GuessPin): HTMLDivElement {
+  const el = document.createElement('div');
+  el.className = 'guess-pin';
+  // Number + name only: the guess list under the map has the same numbers with distances.
+  el.innerHTML = '<span class="guess-pin__tag"><b></b> <span class="guess-pin__name"></span></span><span class="guess-pin__dot" aria-hidden="true"></span>';
+  el.querySelector('b')!.textContent = String(n);
+  el.querySelector('.guess-pin__name')!.textContent = g.peak.name;
+  el.setAttribute('aria-label', `Guess ${n}: ${g.peak.name}, ${g.distanceMi.toFixed(1)} miles away`);
+  return el;
+}
+
 function markerElement(): HTMLDivElement {
   const el = document.createElement('div');
   el.className = 'summit-marker summit-marker--mystery';
@@ -109,11 +146,12 @@ function markerElement(): HTMLDivElement {
   return el;
 }
 
-export function GameMap({ peak, stage, status }: Props) {
+export function GameMap({ peak, stage, status, guesses }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MlMap | null>(null);
   const labelsRef = useRef<LabelOverlay | null>(null);
   const markerRef = useRef<Marker | null>(null);
+  const guessMarkersRef = useRef<Marker[]>([]);
   const shownPeakRef = useRef<string | null>(null);
   const shownStageRef = useRef<Stage>(1);
   const shownRevealRef = useRef(false);
@@ -160,7 +198,7 @@ export function GameMap({ peak, stage, status }: Props) {
     // dynamic services can take many seconds, which would delay every stage change.
     map.once('style.load', () => {
       labelsRef.current = new LabelOverlay(map);
-      labelsRef.current.setAvoid([peak.coordinates.lon, peak.coordinates.lat]);
+      labelsRef.current.setAvoid([{ lngLat: [peak.coordinates.lon, peak.coordinates.lat] }]);
       markerRef.current = new Marker({ element: markerElement(), anchor: 'bottom' })
         .setLngLat([peak.coordinates.lon, peak.coordinates.lat])
         .addTo(map);
@@ -171,6 +209,7 @@ export function GameMap({ peak, stage, status }: Props) {
     return () => {
       labelsRef.current?.destroy();
       markerRef.current?.remove();
+      for (const m of guessMarkersRef.current) m.remove();
       map.remove();
       mapRef.current = null;
       labelsRef.current = null;
@@ -203,7 +242,6 @@ export function GameMap({ peak, stage, status }: Props) {
       shownPeakRef.current = peak.id;
       shownRevealRef.current = false;
       markerRef.current?.setLngLat(center);
-      labelsRef.current?.setAvoid(center);
       (map.getSource('ways') as GeoJSONSource).setData(EMPTY);
       setWays(null);
       setWaysError(false);
@@ -223,7 +261,8 @@ export function GameMap({ peak, stage, status }: Props) {
     shownStageRef.current = stage;
 
     // The mystery summit never gets a regular label: the summit marker stands in for it.
-    labelsRef.current?.set(cfg.labels, peak.id);
+    // After the round, guessed peaks are labelled by their guess pins instead.
+    labelsRef.current?.set(cfg.labels, [peak.id, ...(revealed ? guesses.map((g) => g.peak.id) : [])]);
 
     const el = markerRef.current?.getElement();
     if (el) {
@@ -235,9 +274,21 @@ export function GameMap({ peak, stage, status }: Props) {
     }
     if (revealed && !shownRevealRef.current) {
       shownRevealRef.current = true;
-      // Keep the player's view (3D stays on); only a still-flat map (won on guess 1) gets a gentle tilt.
-      const tilt = map.getPitch() < 5 ? { pitch: 45, bearing: BEARING_3D } : {};
-      map.flyTo({ center, zoom: Math.min(map.getZoom(), 11.5) - 0.75, ...tilt, duration: 1600, essential: true });
+      if (guesses.length) {
+        // Frame the answer and every guess, with room for the pins' tags.
+        const box = new LngLatBounds(center, center);
+        for (const g of guesses) box.extend([g.peak.coordinates.lon, g.peak.coordinates.lat]);
+        // The round is over: lift the bounds so every pin (and its tag) can be framed.
+        map.setMaxBounds(null);
+        map.setMinZoom(5);
+        const pitch = Math.min(map.getPitch(), 40);
+        const cam = map.cameraForBounds(box, { padding: { top: 80, bottom: 40, left: 95, right: 95 }, maxZoom: 12, bearing: map.getBearing(), pitch });
+        map.flyTo({ ...(cam ?? { center }), pitch, duration: 1800, essential: true });
+      } else {
+        // Won on guess 1: keep the view (3D stays on); a still-flat map gets a gentle tilt.
+        const tilt = map.getPitch() < 5 ? { pitch: 45, bearing: BEARING_3D } : {};
+        map.flyTo({ center, zoom: Math.min(map.getZoom(), 11.5) - 0.75, ...tilt, duration: 1600, essential: true });
+      }
     }
 
     // Prefetch roads/trails one stage early so stage 5 paints immediately.
@@ -253,7 +304,29 @@ export function GameMap({ peak, stage, status }: Props) {
         () => { if (shownPeakRef.current === peakId) setWaysError(true); },
       );
     }
-  }, [peak, stage, status, revealed, ready]);
+  }, [peak, stage, status, revealed, ready, guesses]);
+
+  // Guess pins and lines: only once the round is over.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready) return;
+    for (const m of guessMarkersRef.current) m.remove();
+    guessMarkersRef.current = [];
+    const shown = revealed ? guesses : [];
+    (map.getSource('guesses') as GeoJSONSource).setData({
+      type: 'FeatureCollection', features: shown.map((g) => guessLine(g.peak, peak)),
+    });
+    guessMarkersRef.current = shown.map((g, i) =>
+      new Marker({ element: guessPinElement(i + 1, g), anchor: 'bottom' })
+        .setLngLat([g.peak.coordinates.lon, g.peak.coordinates.lat])
+        .addTo(map),
+    );
+    const avoid: AvoidBox[] = [
+      { lngLat: [peak.coordinates.lon, peak.coordinates.lat] },
+      ...shown.map((g): AvoidBox => ({ lngLat: [g.peak.coordinates.lon, g.peak.coordinates.lat], halfWidth: 70, height: 34 })),
+    ];
+    labelsRef.current?.setAvoid(avoid);
+  }, [revealed, guesses, peak, ready]);
 
   // Trail/road names: while playing, drop any that would name the answer.
   useEffect(() => {

@@ -53,6 +53,11 @@ describe('stages', () => {
       for (const c of a.labels) expect(b.labels.has(c)).toBe(true);
     }
   });
+  it('labels go from least to most revealing: 13ers & passes at stage 4; towns & 14ers only at stage 5', () => {
+    for (const s of [1, 2, 3] as const) expect(STAGES[s].labels.size).toBe(0);
+    expect([...STAGES[4].labels].sort()).toEqual(['13er', 'pass']);
+    expect([...STAGES[5].labels].sort()).toEqual(['13er', '14er', 'pass', 'town', 'trail']);
+  });
   it('every peak has a pre-built trail/road file; lines carry no names, names live only on label points', () => {
     for (const p of PEAKS) {
       const file = new URL(`../../public/trails/${p.id}.json`, import.meta.url);
@@ -234,5 +239,33 @@ describe('displayName', () => {
     expect(displayName('HARVARD  COLUMBIA SCRAMBLE')).toBe('Harvard Columbia Scramble');
     expect(displayName('MOUNT SHAVANO SWA TRAIL')).toBe('Mount Shavano SWA Trail');
     expect(displayName('Peak to Peak Scenic Byway')).toBe('Peak to Peak Scenic Byway');
+  });
+});
+
+describe('peak facts', () => {
+  const facts = JSON.parse(fs.readFileSync(new URL('../data/facts.json', import.meta.url), 'utf8'));
+  it('every peak has a story, a source article and a credited Wikimedia photo', () => {
+    for (const p of PEAKS) {
+      const f = facts[p.id];
+      expect(f, p.id).toBeTruthy();
+      expect(f.story.length, p.id).toBeGreaterThan(80);
+      expect(f.url, p.id).toMatch(/^https:\/\/en\.wikipedia\.org\/wiki\//);
+      expect(f.photo, p.id).toBeTruthy();
+      expect(f.photo.license, p.id).toBeTruthy();
+      expect(f.photo.src, p.id).toMatch(/^https:\/\/(thumb|upload)\.wikimedia\.org\/.+\.(jpe?g|png)$/i);
+      expect(f.photo.page, p.id).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+    }
+  });
+  it('ranked 14ers carry their own stats; sub-peaks sharing a parent article carry none', () => {
+    for (const p of PEAKS) {
+      const f = facts[p.id];
+      if (f.aboutParent) {
+        expect(p.ranked, p.id).toBe(false);
+        expect(f.elevationFt, p.id).toBeNull();
+      } else {
+        expect(f.elevationFt, p.id).toBeGreaterThan(14000);
+        expect(f.elevationFt, p.id).toBeLessThan(14450);
+      }
+    }
   });
 });

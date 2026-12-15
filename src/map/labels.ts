@@ -17,6 +17,12 @@ interface Item {
   extraItem: boolean;
 }
 
+export interface AvoidBox {
+  lngLat: [number, number];
+  halfWidth?: number;
+  height?: number;
+}
+
 /**
  * DOM label layer with greedy collision culling. Keeps the game free of a glyph
  * server dependency (MapLibre symbol layers need one) and lets us guarantee the
@@ -27,10 +33,10 @@ export class LabelOverlay {
   private root: HTMLDivElement;
   private items: Item[];
   private extra: Item[] = [];
-  /** Summit marker position: labels keep clear of the tag above it. */
-  private avoid: [number, number] | null = null;
+  /** Marker positions: labels keep clear of the tag drawn above each one. */
+  private avoid: AvoidBox[] = [];
   private categories: ReadonlySet<LabelCategory> = new Set();
-  private maskId: string | null = null;
+  private masked: ReadonlySet<string> = new Set();
   private frame = 0;
 
   constructor(private map: MlMap) {
@@ -67,9 +73,12 @@ export class LabelOverlay {
     this.items.sort((a, b) => PRIORITY[a.f.properties.category] - PRIORITY[b.f.properties.category]);
   }
 
-  /** Keep labels off the summit marker's tag (anchored at its bottom on this point). */
-  setAvoid(lngLat: [number, number] | null) {
-    this.avoid = lngLat;
+  /**
+   * Keep labels off marker tags anchored at their bottom on these points. The default box
+   * (≈150×56 px, generous on purpose) fits the summit marker; guess pins pass smaller ones.
+   */
+  setAvoid(boxes: AvoidBox[]) {
+    this.avoid = boxes;
     this.schedule();
   }
 
@@ -81,17 +90,17 @@ export class LabelOverlay {
       const r = ctrl.getBoundingClientRect(), o = c.getBoundingClientRect();
       boxes.push([r.left - o.left - 2, r.top - o.top - 2, r.right - o.left + 2, r.bottom - o.top + 2]);
     }
-    if (this.avoid) {
-      const { x, y } = this.map.project(this.avoid);
-      // Tag ≈ 150×56 px above the point (pin + name); generous on purpose.
-      boxes.push([x - 80, y - 60, x + 80, y + 4]);
+    for (const { lngLat, halfWidth = 80, height = 60 } of this.avoid) {
+      const { x, y } = this.map.project(lngLat);
+      boxes.push([x - halfWidth, y - height, x + halfWidth, y + 4]);
     }
     return boxes.filter((b) => b[2] > 0 && b[0] < W);
   }
 
-  set(categories: ReadonlySet<LabelCategory>, maskId: string | null) {
+  /** Show these categories, skipping the masked feature ids (the mystery peak, guess pins). */
+  set(categories: ReadonlySet<LabelCategory>, masked: Iterable<string>) {
     this.categories = categories;
-    this.maskId = maskId;
+    this.masked = new Set(masked);
     this.schedule();
   }
 
@@ -112,7 +121,7 @@ export class LabelOverlay {
     const placed: [number, number, number, number][] = this.obstacles(W);
     for (const it of this.items) {
       const { id, category } = it.f.properties;
-      let show = this.categories.has(category) && id !== this.maskId;
+      let show = this.categories.has(category) && !this.masked.has(id);
       let x = 0, y = 0;
       if (show) {
         const [lon, lat] = it.f.geometry.coordinates;

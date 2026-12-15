@@ -41,14 +41,17 @@ export const STAGES: Record<Stage, StageConfig> = {
     radiusMi: 14, minZoom: 10.5,
     imagery: { visible: true, opacity: 1, saturation: 0 },
     contours: { opacity: 0.35, saturation: 0 },
-    labels: new Set<LabelCategory>(['town', 'pass', '14er']),
+    // Terrain-knowledge labels only: 13ers and passes. Towns and other 14ers give the
+    // answer away too easily, so they wait for the last stage.
+    labels: new Set<LabelCategory>(['pass', '13er']),
     overlays: false, terrain3d: true,
   },
   5: {
     radiusMi: 14, minZoom: 10.5,
     imagery: { visible: true, opacity: 1, saturation: 0 },
     contours: { opacity: 0.45, saturation: 0 },
-    labels: new Set<LabelCategory>(['town', 'pass', '14er', '13er', 'trail']),
+    // Everything: towns, other 14ers (neighbouring summits included), roads, trails and names.
+    labels: new Set<LabelCategory>(['pass', '13er', 'town', '14er', 'trail']),
     overlays: true, terrain3d: true,
   },
 };
@@ -67,6 +70,6 @@ export const STAGE_BLURB: Record<Stage, string> = {
   1: 'Hillshade + contours',
   2: '+ 3D terrain (drag to orbit)',
   3: '+ full-color satellite',
-  4: '+ wider view & place labels',
-  5: '+ roads, trails & names',
+  4: '+ wider view, 13ers & passes',
+  5: '+ towns, 14ers, roads & trails',
 };

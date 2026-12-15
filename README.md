@@ -8,15 +8,21 @@ npm run dev       # http://localhost:5173
 npm test          # unit tests (geo, rotation, streaks, search, share)
 npm run build     # static site in dist/ (relative base: host anywhere)
 npm run build:trails   # re-download stage-5 trails/roads into public/trails/ (only after editing peaks.json)
+npm run build:facts    # rebuild src/data/facts.json (post-round photo, stats, story) from Wikipedia/Commons
 ```
 
 ## How it works
 - **Daily peak:** local `YYYY-MM-DD` → day index from `2025-01-01` → seeded (mulberry32) Fisher–Yates
   permutation per 58-day cycle. Every peak appears once per cycle, and no peak repeats on consecutive days across cycle seams.
 - **Stages:** `src/map/stages.ts` (one table: bounds radius, minZoom, imagery/contour paint, label categories, overlays).
+  Every stage keeps what earlier stages unlocked. Labels go from least to most revealing: 13ers and passes at stage 4;
+  towns, the other 14ers (neighbouring summits included) and trail names at stage 5.
+- **After the round:** the map draws each wrong guess as a numbered pin with a dashed line to the answer, and frames them
+  all. A facts card (`src/components/PeakFacts.tsx`, loaded on demand) shows a photo, infobox stats and the lead of the
+  peak's Wikipedia article.
 - **Feedback:** Haversine distance (mean Earth radius 3958.76 mi), initial great-circle bearing from guess → answer,
   8-point compass. Warmer/colder compares the rounded (displayed) distances.
-- **Persistence:** `localStorage` key `14er-guesser:v1` (daily progress, streaks, 1–5 distribution). Practice rounds are not recorded.
+- **Persistence:** `localStorage` key `14er-guesser:v1` (daily progress, streaks; a 1–5 guess distribution is still stored but no longer shown). Practice rounds are not recorded.
 
 ## Map sources (`src/map/sources.ts`)
 | Layer | Source | Notes |
@@ -29,6 +35,13 @@ npm run build:trails   # re-download stage-5 trails/roads into public/trails/ (o
 | Labels | `src/data/labels.geojson` | Drawn as a DOM overlay (no glyph server needed); the mystery peak id is never rendered as a label |
 
 ## Data provenance
+- `facts.json` (`scripts/build-facts.mjs`): English Wikipedia lead text (CC BY-SA 4.0, credited and linked on the card)
+  and infobox fields: elevation, prominence, isolation, Colorado-14er height rank, first ascent, easiest route. Each
+  article's coordinates must lie within 1.5 km of the peak (Mount of the Holy Cross is exempt: its article's coordinates
+  were wrong as of 2026-12). The unranked North Eolus, North Maroon and Conundrum have no article of their own; they get
+  their parent's story and photo, no stats, and a note saying so. Elevations are whatever the infobox lists
+  (NAPGD2022 for most, NAVD 88 for some), so they can differ by a few feet from figures quoted in the story text.
+  Photos are the articles' infobox images, loaded from Wikimedia at about 960 px, with author and licence credited.
 - `peaks.json`: 58 peaks (53 ranked + 5 unranked: Cameron, Conundrum, El Diente, North Eolus, North Maroon).
   Coordinates were snapped to the highest DEM cell within 280 m of reference coordinates, using AWS Terrain Tiles z14
   (~7 m pixels, 3DEP source). Expect ≲30 m uncertainty on broad, flat summits.
